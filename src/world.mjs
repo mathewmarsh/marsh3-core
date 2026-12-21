@@ -28,13 +28,16 @@ export class ConservationWorld {
   // Controlled AMR entry points. Remap surface owners along with mesh leaves.
   adapt(operation,key){
     if(!['refine','coarsen'].includes(operation))throw Error('Invalid adaptation');
-    const leaves=new Map(this.mesh.leaves),faces=this.mesh._faces;
+    const checkpoint=typeof this.mesh.topologyCheckpoint==='function'?this.mesh.topologyCheckpoint():null;
+    const leaves=checkpoint?null:new Map(this.mesh.leaves),faces=this.mesh._faces;
     try{
       const result=this.mesh[operation](key);
       this.interfaces.sync();
       return result;
     }catch(e){
-      this.mesh.leaves=leaves;this.mesh._faces=faces;throw e;
+      if(checkpoint)this.mesh.restoreTopology(checkpoint);
+      else {this.mesh.leaves=leaves;this.mesh._faces=faces;}
+      throw e;
     }
   }
   refine(key){return this.adapt('refine',key);}
