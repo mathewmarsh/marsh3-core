@@ -1,0 +1,4 @@
+{"leaves":8,"faces":36,"topologyMs":0.5106609999999989,"tickMs":1.5002616000000004,"maxNormalizedResidual":0}
+{"leaves":64,"faces":240,"topologyMs":1.123034000000004,"tickMs":1.268906100000001,"maxNormalizedResidual":0}
+{"leaves":512,"faces":1728,"topologyMs":32.864174000000006,"tickMs":7.283385699999999,"maxNormalizedResidual":0}
+{"leaves":4096,"faces":13056,"topologyMs":446.6982469999999,"tickMs":83.6329602,"maxNormalizedResidual":0}
