@@ -34,3 +34,7 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) before starting another sprint. C0.1 is 
 ## C0.1-I1 — first-class interface research branch
 
 See [INTERFACES.md](INTERFACES.md) for the stationary exterior-boundary interface ownership contract, conservative octree surface remapping, and the coupled gas/adsorption experiment. [ADSORPTION.md](ADSORPTION.md) documents the independent closed-batch reference. The extended `npm test` runs all three suites: 28 core conservation, 12 batch adsorption, and 15 integrated-interface checks. These are separate research models, not an atomistic solver or MASH gameplay release. The development freeze remains in force.
+
+## C0.2 — sparse adaptive block topology
+
+See [TOPOLOGY.md](TOPOLOGY.md). The new `BlockMesh` backend uses packed resident blocks, hierarchy-indexed face neighbors, 2:1 face balance, cached typed flux tables and conservative volume/surface remapping. The original `OctreeMesh` remains the comparison reference. Run `npm test` for 76 checks across all four suites, or `npm run bench:topology` for matched numerical performance measurements. The research package version is 0.2.0; MASH gameplay development stays frozen.
