@@ -1,0 +1,68 @@
+
+> marsh3-conservation-core@0.1.0 test
+> node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs
+
+PASS State carries extensive mass, 3D momentum and total energy
+PASS Paired transfer is conservative and invalid transfer rolls back
+PASS Named external injection is budgeted, unexplained drift is detected
+PASS Scale codec transforms AU/solar-mass/day quantities through SI
+PASS Galilean boost transforms momentum and total energy reversibly
+PASS Balanced drag transfers equal/opposite impulse and deposits heat
+PASS Octree refinement preserves inventory and occupies eight children
+PASS Mixed-level topology covers all six faces with no gaps
+PASS Octree lookup returns correct child; outside returns null
+PASS Coarsening retains mass, momentum and energy, thermalizes unresolved velocities
+PASS Uniform stationary gas stays stationary across mixed-resolution seams
+  max normalized residual 1.421e-16
+PASS 3D pressure disturbance propagates across coarse/fine interface conservatively
+PASS Reflecting walls exchange impulse but no mass or energy
+PASS Oversized time step fails without changing the inventory or ledger
+PASS Refinement and coarsening after propagation retain budget
+PASS Deeply nested root represents scale without volume allocation
+PASS Gravity force is equal and opposite; potential counted exactly once
+  peak relative energy error 2.188e-8 relative momentum drift 1.964e-16 relative angular drift 3.220e-15
+PASS Ten-year Sun–Earth orbit stays within energy and momentum tolerances
+PASS Smaller gravitational step improves orbital energy error
+PASS Common ledger audits actual mesh–body momentum and heat exchange
+PASS Coupling fails on unsynchronized clocks or outside mesh
+PASS Composite step rollback preserves particle and mesh clock on CFL failure
+PASS Local frames preserve centimetres at astronomical global offsets
+PASS Random mixed-resolution topology and repeated adaptation conserve inventory
+PASS Randomized inter-owner drag remains conservative over repeated exchanges
+PASS Composite solver rejects unsynchronized step before mutation
+PASS Flux register reconciles independent coarse and subcycled fine face estimates
+PASS Incomplete flux interval cannot silently consume or mutate coarse state
+
+28/28 conservation checks passed
+PASS Adsorption removes species from the bulk, adds it to support, releases heat
+PASS Surface binding energy is counted once and bound mass is not double counted
+PASS Finite-site capacity; enormous step cannot oversaturate
+PASS Adsorption cannot exhaust more species than present
+  equilibrium coverage 0.649218941 mass-balance residual [ 5.329070518200751e-16, 0, 0, 0, 1.1368683772161603e-16 ]
+PASS Reversible equilibrium agrees with Langmuir coverage using final concentration
+PASS Desorption releases mass and consumes heat; same conserved inventory
+PASS Insufficient desorption energy rejects without partially changing owners
+PASS Motion transfer preserves XYZ momentum and total energy
+PASS Homogeneous interface subdivision preserves aggregate capacity and trajectory
+  half-step error ratio 0.5097
+PASS First-order temporal convergence toward a small-step reference
+PASS Invalid capacity, species mass and timestep are rejected
+PASS Pure-species bulk and initially empty bulk support reversible transfer
+12/12 adsorption checks passed
+PASS Surface patches own their physical inventories exactly once in the world ledger
+PASS Duplicate IDs and duplicate boundary ownership are rejected
+  bound mass 0.149902121 normalized residual 3.553e-17
+PASS Actual Euler world step adsorbs gas into interface and accounts energy
+PASS Stationary surface reaction impulse is externally accounted for
+PASS Desorption spends substrate energy and adds gas at a fixed surface
+PASS Surface capacity is bounded and zero-rate surfaces are inert
+PASS World refinement divides boundary area into four actual 2D children
+PASS Uneven occupancy coarsens by extensive sums rather than averaging coverage
+PASS Topology-only direct mesh change reconciles before synchronized step
+PASS Interior refinements do not duplicate exterior surface owners
+PASS All six face orientations, corner cells, and mixed levels remain conservative
+PASS Composite rollback after Euler and body advancement on insufficient desorption heat
+PASS Invalid clock and invalid checkpoint reject atomically
+PASS Coupled reference supports microscopic geometry and preserves area-scaled quantities
+PASS Deterministic repeated world refinement, reaction, and restriction
+15/15 interface checks passed
