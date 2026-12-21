@@ -77,3 +77,9 @@ Leaf topology is built via pair testing within face-plane groups; it is intentio
 - REBOUND, integrator package and documentation (accessed 2026-12-21). https://rebound.hanno-rein.de/ — reference for solver selection and orbital integration practice, not used as a code dependency.
 
 All prototype implementations are original; references establish the relevant numerical methods.
+
+## C0.1-I1 addendum — physical interfaces as authoritative owners
+
+Interface geometry is not merely a rendered face. A physical surface can own an extensive inventory per unit area and an interaction energy, distinct from adjoining bulk owners. Stable interface IDs, actual physical area, oriented adjacency, and a clear ownership contract are required. Refinement and restriction must conserve bound species inventory, surface capacity, substrate inventory and interaction energy without retaining duplicate parent state. A surface transfer uses the same mass, momentum and energy audit as volume-to-volume exchange; externally constrained surfaces must record reaction impulse and external work explicitly. Geometry remapping and numerical time updates are separate operations.
+
+The branch's [stationary exterior-interface reference](INTERFACES.md) implements this contract for the leaf octree's fixed boundary faces. It is a conservative benchmark, not an immersed/moving-interface or real-material thermochemistry solver. Production C0.2 block topology must preserve interface ownership; C0.3 multirate work must account for integrated surface exchange consistently with face fluxes.

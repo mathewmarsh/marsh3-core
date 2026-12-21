@@ -4,3 +4,6 @@ export * from './gravity.mjs';
 export * from './world.mjs';
 export * from './frames.mjs';
 export * from './flux-register.mjs';
+export * from './adsorption.mjs';
+export * from './interfaces.mjs';
+export * from './langmuir.mjs';

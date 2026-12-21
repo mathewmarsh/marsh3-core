@@ -30,3 +30,7 @@ See `tests/verify.mjs` and `results/verification.txt`. The tests cover actual up
 ## Next action
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) before starting another sprint. C0.1 is a foundation experiment and research gate. It is not a new MASH gameplay release and does not simulate a seamless valley-to-solar-system world yet.
+
+## C0.1-I1 — first-class interface research branch
+
+See [INTERFACES.md](INTERFACES.md) for the stationary exterior-boundary interface ownership contract, conservative octree surface remapping, and the coupled gas/adsorption experiment. [ADSORPTION.md](ADSORPTION.md) documents the independent closed-batch reference. The extended `npm test` runs all three suites: 28 core conservation, 12 batch adsorption, and 15 integrated-interface checks. These are separate research models, not an atomistic solver or MASH gameplay release. The development freeze remains in force.
