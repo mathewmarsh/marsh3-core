@@ -7,3 +7,5 @@ export * from './flux-register.mjs';
 export * from './adsorption.mjs';
 export * from './interfaces.mjs';
 export * from './langmuir.mjs';
+export * from './dyadic-index.mjs';
+export * from './block-mesh.mjs';
