@@ -66,3 +66,7 @@ The surface operator runs at synchronized shared timesteps. The existing reflect
 Run `npm test` (no dependencies). The separate results file `results/interfaces-verification.txt` records tests executed against the pinned GitHub main baseline plus this extension.
 
 Next foundational work: C0.2 sparse block topology and neighbor indexing; integrate physical interface IDs and extensive stores into that design. Then define species/charge and chemical energy ownership, immersed and moving interfaces, multirate interface fluxes, and experimentally calibrated thermodynamics. No render or gameplay release.
+
+## C0.2 block integration
+
+The same interface registry is compatible with the sparse `BlockMesh` backend described in [TOPOLOGY.md](TOPOLOGY.md). Surface patch addresses refer to cells, not storage blocks. World-controlled block refinement and restriction remap the interface inventory, including balancing cascades; a failed surface remap restores the old sparse topology. The combined topology suite includes all six active boundaries, mixed resolution and reference-world comparison. Surface closures and limitations are otherwise unchanged.
