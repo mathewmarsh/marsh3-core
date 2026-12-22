@@ -187,6 +187,17 @@ export class BlockMesh extends OctreeMesh{
     if(!(cfl>0&&cfl<1))throw Error('Invalid CFL');
     return cfl*this._metrics().baseDt;
   }
+  // Initial macro proposal: each physical level gets 2^(l-min) steps.
+  // Chronos rechecks the actual local and refluxed CFL during execution.
+  stableMacroDt(cfl=.35){
+    if(!(cfl>0&&cfl<=.5))throw Error('Invalid macro CFL');
+    const {s}=this._metrics();
+    const min=this.cells.reduce((l,c)=>Math.min(l,c.l),Infinity);
+    let dt=Infinity;
+    for(const c of this.cells)dt=Math.min(dt,cfl*2**(c.l-min)/(c.iv*s.rate[c.ordinal]));
+    if(!(dt>0&&Number.isFinite(dt)))throw Error('Invalid macro CFL state');
+    return dt;
+  }
   step(dt,ledger){
     if(!(ledger instanceof Ledger))throw Error('A ledger is required to record wall reaction');
     const {s,baseDt}=this._metrics();

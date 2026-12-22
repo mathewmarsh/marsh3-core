@@ -150,8 +150,11 @@ check('Composite solver rejects unsynchronized step before mutation',()=>{
 check('Flux register reconciles independent coarse and subcycled fine face estimates',()=>{
   const reg=new FluxRegister(4,2),coarse=vector(12,0,0,0,100),fine=vector(20,0,0,0,100),start=sum([coarse,fine]);
   const coarseFlux=vector(.5,.1,0,0,2),fineFlux=vector(.25,.2,0,0,1);
-  reg.add('coarse',coarseFlux,4,2);
-  for(let step=0;step<2;step++)for(let patch=0;patch<4;patch++)reg.add('fine',fineFlux,1,1);
+  reg.add('coarse',coarseFlux,{u0:0,u1:2,v0:0,v1:2,t0:0,t1:2});
+  for(let step=0;step<2;step++)for(let patch=0;patch<4;patch++){
+    const u=patch%2,v=Math.floor(patch/2);
+    reg.add('fine',fineFlux,{u0:u,u1:u+1,v0:v,v1:v+1,t0:step,t1:step+1});
+  }
   // Apply the fluxes that the independent approximations actually used.
   for(let i=0;i<5;i++){coarse[i]-=reg.coarse[i];fine[i]+=reg.fine[i];}
   assert.notDeepEqual(sum([coarse,fine]),start);
@@ -159,8 +162,9 @@ check('Flux register reconciles independent coarse and subcycled fine face estim
 });
 check('Incomplete flux interval cannot silently consume or mutate coarse state',()=>{
  const r=new FluxRegister(4,1),q=vector(5,0,0,0,20),before=q.slice();
- r.add('coarse',vector(.2,0,0,0,1),4,1);r.add('fine',vector(.2,0,0,0,1),1,1);
- assert.throws(()=>r.reflux(q));vectorNear(q,before);assert.throws(()=>r.add('fine',vector(.2,0,0,0,1),4,1));
+ r.add('coarse',vector(.2,0,0,0,1),{u0:0,u1:2,v0:0,v1:2,t0:0,t1:2});
+ r.add('fine',vector(.2,0,0,0,1),{u0:0,u1:1,v0:0,v1:1,t0:0,t1:2});
+ assert.throws(()=>r.reflux(q));vectorNear(q,before);assert.throws(()=>r.add('fine',vector(.2,0,0,0,1),{u0:0,u1:2,v0:0,v1:2,t0:0,t1:2}));
 });
 console.log(`\n${pass}/${pass+fail} conservation checks passed`);
 if(fail)process.exitCode=1;

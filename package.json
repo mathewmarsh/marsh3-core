@@ -1,8 +1,16 @@
 {
   "name": "marsh3-conservation-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs", "bench": "node tests/bench.mjs", "bench:topology": "node tests/bench-topology.mjs"},
-  "engines": {"node": ">=20"}
+  "scripts": {
+    "test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs",
+    "bench": "node tests/bench.mjs",
+    "bench:topology": "node tests/bench-topology.mjs",
+    "test:chronos": "node tests/chronos.mjs && node tests/chronos-numerics.mjs",
+    "bench:chronos": "node tests/bench-chronos.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

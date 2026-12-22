@@ -107,3 +107,5 @@ The 4,096-cell packed case accounts for 942,848 bytes of typed state, face table
 - No renderer, production game integration, browser/iPhone/MacBook performance measurements, or new gameplay. All timing is development-host Node computation, excluding rendering and application load time.
 
 C0.3 — Chronos remains the next foundational milestone. Do not resume feature work during the freeze.
+
+**C0.3 follow-on (proposed):** [CHRONOS.md](CHRONOS.md) documents the independent selectable local-step path. The synchronous benchmark and limitations above are historical C0.2 measurements, not C0.3 throughput claims.

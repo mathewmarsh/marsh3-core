@@ -192,8 +192,15 @@ export class InterfaceRegistry {
     if(!Number.isFinite(dt)||dt<=0||this.time+dt<=this.time||this.time+dt!==this.mesh.time||
        !(ledger instanceof Ledger))throw Error('Unsynchronized surface advance');
     this.sync();
+    this._advancePatches(dt,ledger,this._rows());
+    this.time=this.mesh.time;
+  }
+  _rows(){return this.definitions.flatMap(d=>[...this._patches.get(d.id).values()].map(p=>[d,p]));}
+  // Internal kernel: Chronos calls this only for synchronized cell-local
+  // intervals; the registry clock is published at the macro boundary.
+  _advancePatches(dt,ledger,rows){
     const cells=new Map(),pending=[],reactions=[];
-    for(const d of this.definitions)for(const p of this._patches.get(d.id).values()){
+    for(const [d,p] of rows){
       p.validate();
       const cell=this.mesh.get(p.cellKey),V=this.mesh.volume(cell);
       let gas=cells.get(cell.key)||cell.q.slice();
@@ -221,6 +228,5 @@ export class InterfaceRegistry {
     for(const [key,q] of cells)this.mesh.get(key).q.set(q);
     for(const [p,v] of pending){p.q.set(v.q);p.substrate.set(v.substrate);}
     if(reaction.some(v=>v!==0))ledger.recordExternal('stationary interface support reaction',reaction);
-    this.time=this.mesh.time;
   }
 }

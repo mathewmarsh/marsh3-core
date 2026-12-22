@@ -2,11 +2,12 @@ import {Ledger,sum,coupledDrag} from './accounting.mjs';
 import {OctreeMesh} from './octree.mjs';
 import {GravitySystem} from './gravity.mjs';
 import {InterfaceRegistry} from './interfaces.mjs';
+import {stepSubcycled} from './chronos.mjs';
 
 // Common inventory for independent solver owners in one inertial frame.
 // No global time integration is implied. Coupling is only at synchronized time
-// and shared spatial coordinates. Cross-domain gravity/AMR subcycling is not
-// implemented: these must become explicit numerical models rather than hidden sources.
+// and shared spatial coordinates. Chronos supports within-chart AMR time
+// subcycling; cross-domain gravity/force subcycling is not implemented.
 export class ConservationWorld {
   constructor({mesh,bodies,interfaces=[]}) {
     if(!(mesh instanceof OctreeMesh)||!(bodies instanceof GravitySystem))throw Error('Expected mesh and gravity owners');
@@ -14,6 +15,7 @@ export class ConservationWorld {
     this.mesh=mesh;this.bodies=bodies;
     this.interfaces=new InterfaceRegistry(mesh,interfaces);
     this.ledger=new Ledger(this.inventory());
+    this.lastChronos=null;
   }
   inventory(){return sum([this.mesh.inventory(),this.bodies.inventory(),this.interfaces.inventory()]);}
   audit(scales){return this.ledger.audit(this.inventory(),scales);}
@@ -40,6 +42,7 @@ export class ConservationWorld {
       throw e;
     }
   }
+  stepSubcycled(dt){return stepSubcycled(this,dt);}
   refine(key){return this.adapt('refine',key);}
   coarsen(key){return this.adapt('coarsen',key);}
   // Reference integrator uses a shared CFL-constrained step, without
