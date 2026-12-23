@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "research-reviews",
+  "title": "Research-only model acceptance",
+  "minReviews": 2,
+  "minReproductions": 1,
+  "allowedSourceKinds": [
+    "analytic",
+    "manufactured",
+    "empirical"
+  ],
+  "trusted": [
+    {
+      "keyId": "192c17b7c14f1d7516825ee81e640eb21e6ac4f4771e687586e496134857c355",
+      "label": "Evidence curator",
+      "roles": [
+        "evidence"
+      ]
+    },
+    {
+      "keyId": "e00958a11d70f429dec1cc9232d3c7325c929131f71523c2f98d6e37141c81e0",
+      "label": "Reviewer 1",
+      "roles": [
+        "review"
+      ]
+    },
+    {
+      "keyId": "3a12393f0472a2f26b8693935c3fc00db5c9fb1920765aada085c9ba4a5edf2b",
+      "label": "Reviewer 2",
+      "roles": [
+        "review"
+      ]
+    },
+    {
+      "keyId": "5f87e983b4119c2b2e9ca7a6664f7efba0247a79bba1a48a15165eea20057a38",
+      "label": "Reproducer",
+      "roles": [
+        "reproduce"
+      ]
+    }
+  ]
+}

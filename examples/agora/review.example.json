@@ -1,0 +1,13 @@
+{
+  "release": "REPLACE_WITH_EXACT_RELEASE_EVENT_ID",
+  "study": "REPLACE_WITH_EXACT_STUDY_EVENT_ID",
+  "previous": null,
+  "verdict": "request_changes",
+  "reason": "Document the specific issue, evidence, or change requested.",
+  "checklist": {
+    "sourceInspected": false,
+    "methodInspected": false,
+    "scopeInspected": false,
+    "conflictFree": false
+  }
+}

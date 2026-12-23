@@ -1,0 +1,8 @@
+{
+  "modelId": "energy-diffusion",
+  "version": "1.0.0",
+  "previous": null,
+  "title": "Internal-energy density diffusion",
+  "laws": ["models/energy-diffusion.json"],
+  "lock": "models/energy-profile.lock.json"
+}

@@ -1,4 +1,4 @@
-# Marsh³ Conservation Core — research milestone C0.5
+# Marsh³ Conservation Core — research milestone C0.6
 
 **Development freeze, effective 2026-12-21:** Halt new gameplay features, worlds, material breadth, creature agents, mechanics, cosmetic work and public releases. Only work needed to establish a unified, multiscale, physically auditable engine framework is authorized by this directive. Keep playable MASH v0.5 Machina unchanged until the replacement is validated. Resume feature development only by explicit decision.
 
@@ -54,3 +54,7 @@ See [NOMOS.md](NOMOS.md) for the dimension-checked JSON law API, immutable profi
 ## C0.5 — Empirica (research candidate)
 
 See [EMPIRICA.md](EMPIRICA.md) for shared comparison protocols, source-record and apparatus identity, model/evidence/build locks, primary falsification criteria, timestep checks and reproducible scientific receipts. Run `npm run test:empirica` or `node tools/empirica.mjs run studies/diffusion`. The included three-model benchmark uses a separate analytic ODE reference, not empirical data. All Nomos law API/profile versions and prior solver paths remain unchanged; the gameplay freeze is retained.
+
+## C0.6 — Agora (research candidate)
+
+See [AGORA.md](AGORA.md) for offline signed event exchange, versioned model namespaces, independent reproduction receipts, peer review, local trust policies and the read-only browser inspector. Run `npm run agora -- demo` or `npm run test:agora`. No Empirica source or pinned study is changed; no gameplay release.

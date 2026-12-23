@@ -1,0 +1,27 @@
+{
+  "author": {
+    "algorithm": "Ed25519",
+    "keyId": "4eab9d6df0acfb7c34bf9b853a1d1e1cde1b89498776848db43a36966f3ba684",
+    "publicKey": "uqoHcrQOH8UzWIbmKDth-cW_WX33POcUq9pYvpVbxWM"
+  },
+  "curator": {
+    "algorithm": "Ed25519",
+    "keyId": "192c17b7c14f1d7516825ee81e640eb21e6ac4f4771e687586e496134857c355",
+    "publicKey": "uRVZg-mG33aX2gdGfj_kENz_gNNHf5UWXAXsx_dkrxU"
+  },
+  "reviewer1": {
+    "algorithm": "Ed25519",
+    "keyId": "e00958a11d70f429dec1cc9232d3c7325c929131f71523c2f98d6e37141c81e0",
+    "publicKey": "I5RgpHTaUHTrmQcf9bM1kJTC_t0fwnccp8gOJhScW2g"
+  },
+  "reviewer2": {
+    "algorithm": "Ed25519",
+    "keyId": "3a12393f0472a2f26b8693935c3fc00db5c9fb1920765aada085c9ba4a5edf2b",
+    "publicKey": "WNyqbIlxRSPXjqxkTABcu4caMhzRh9QDE-_e8nv7zSY"
+  },
+  "reproducer": {
+    "algorithm": "Ed25519",
+    "keyId": "5f87e983b4119c2b2e9ca7a6664f7efba0247a79bba1a48a15165eea20057a38",
+    "publicKey": "1gMshT5AfD0uXPOyX7L7bfOXPMJ-zqR5zQhN1-Rj328"
+  }
+}

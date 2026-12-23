@@ -1,0 +1,128 @@
+{
+  "api": 1,
+  "engine": "0.6.0",
+  "empiricaBase": "7eeac362ee7c5c07dcbe97ea90adc8eb20fe516919f65fd65af4aaa532d5e149",
+  "registrySha256": "94be825dbfa9bfff6a396b84955681099f23f06a356b83164bb7890fc47b3e6f",
+  "policySha256": "254999f2472f51d8cabba5244ac9a4f8c62882e836da8e444b6f666cc8d8c20c",
+  "engineSourceSha256": "7e6f73f1e5d7c220975c100d0bc1db8c9307e56eec583cff1718e01623652163",
+  "agoraSourceSha256": "0d8fecb621064cc3c290c7ed87e9fff868a78086fd05ba4611f571df98611eee",
+  "runtime": "Node v24.24.0 / V8 13.6.233.17-node.66 / linux x64",
+  "policy": "research-reviews",
+  "policyDefinition": {
+    "api": 1,
+    "id": "research-reviews",
+    "title": "Research-only model acceptance",
+    "minReviews": 2,
+    "minReproductions": 1,
+    "allowedSourceKinds": [
+      "analytic",
+      "manufactured",
+      "empirical"
+    ],
+    "trusted": [
+      {
+        "keyId": "192c17b7c14f1d7516825ee81e640eb21e6ac4f4771e687586e496134857c355",
+        "label": "Evidence curator",
+        "roles": [
+          "evidence"
+        ]
+      },
+      {
+        "keyId": "e00958a11d70f429dec1cc9232d3c7325c929131f71523c2f98d6e37141c81e0",
+        "label": "Reviewer 1",
+        "roles": [
+          "review"
+        ]
+      },
+      {
+        "keyId": "3a12393f0472a2f26b8693935c3fc00db5c9fb1920765aada085c9ba4a5edf2b",
+        "label": "Reviewer 2",
+        "roles": [
+          "review"
+        ]
+      },
+      {
+        "keyId": "5f87e983b4119c2b2e9ca7a6664f7efba0247a79bba1a48a15165eea20057a38",
+        "label": "Reproducer",
+        "roles": [
+          "reproduce"
+        ]
+      }
+    ]
+  },
+  "eventCount": 5,
+  "orphanEvents": [],
+  "lineages": [
+    {
+      "namespace": "4eab9d6df0acfb7c34bf9b853a1d1e1cde1b89498776848db43a36966f3ba684:energy-diffusion",
+      "status": "resolved",
+      "latest": "ff71f1023773be05cbe6d744a20e3b2b315d2f0f399be406361b13e682f5b639",
+      "versions": [
+        {
+          "release": "ff71f1023773be05cbe6d744a20e3b2b315d2f0f399be406361b13e682f5b639",
+          "version": "1.0.0",
+          "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60"
+        }
+      ],
+      "latestAccepted": "ff71f1023773be05cbe6d744a20e3b2b315d2f0f399be406361b13e682f5b639"
+    }
+  ],
+  "releases": [
+    {
+      "release": "ff71f1023773be05cbe6d744a20e3b2b315d2f0f399be406361b13e682f5b639",
+      "namespace": "4eab9d6df0acfb7c34bf9b853a1d1e1cde1b89498776848db43a36966f3ba684:energy-diffusion",
+      "modelId": "energy-diffusion",
+      "version": "1.0.0",
+      "title": "Internal-energy density diffusion",
+      "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60",
+      "lineageStatus": "resolved",
+      "latest": true,
+      "disposition": "accepted_under_policy",
+      "studies": [
+        {
+          "study": "510d6d7a74f3896c8ee04a49f6da80fba19f318a4dba08ec89511a1881834262",
+          "curator": "192c17b7c14f1d7516825ee81e640eb21e6ac4f4771e687586e496134857c355",
+          "status": "qualified",
+          "candidateStatus": "compatible_with_study",
+          "sourceKinds": [
+            "analytic"
+          ],
+          "approvedKeys": [
+            "3a12393f0472a2f26b8693935c3fc00db5c9fb1920765aada085c9ba4a5edf2b",
+            "e00958a11d70f429dec1cc9232d3c7325c929131f71523c2f98d6e37141c81e0"
+          ],
+          "reproducedKeys": [
+            "5f87e983b4119c2b2e9ca7a6664f7efba0247a79bba1a48a15165eea20057a38"
+          ],
+          "blockers": [],
+          "reviews": [
+            {
+              "keyId": "3a12393f0472a2f26b8693935c3fc00db5c9fb1920765aada085c9ba4a5edf2b",
+              "chain": "resolved",
+              "head": "965999d53073be9166dd9a456625dbc72d60c98e7821eada8c01d776f986507e",
+              "verdict": "approve"
+            },
+            {
+              "keyId": "e00958a11d70f429dec1cc9232d3c7325c929131f71523c2f98d6e37141c81e0",
+              "chain": "resolved",
+              "head": "9c3930be737f7084e464ac7e53ae6efdbee0790878ba3eb08c8223854aa193cf",
+              "verdict": "approve"
+            }
+          ],
+          "reproductions": [
+            {
+              "keyId": "5f87e983b4119c2b2e9ca7a6664f7efba0247a79bba1a48a15165eea20057a38",
+              "chain": "resolved",
+              "head": "74c6fc1237df98eb1acec5878d1b0e3a05856fff994006b904c6c76dd8469dc5",
+              "verdict": "match"
+            }
+          ],
+          "expectedResultSha256": "1dadae3f7983a88fd89908fb0a96b8fcb0b37f53bf6a651bf4d46fef50ae6efa",
+          "quorum": true
+        }
+      ]
+    }
+  ],
+  "assurance": "Local policy disposition from signed key claims and verified computation. Not human identity, scientific certification, global consensus or proof of independent labor.",
+  "decisionSha256": "b0c83923bde212b848314413d77266ad3a9d92bdf4fb8cabffbb8ce59f152f59"
+}

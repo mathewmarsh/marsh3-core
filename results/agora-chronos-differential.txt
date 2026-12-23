@@ -1,0 +1,11 @@
+
+> marsh3-conservation-core@0.6.0 test:chronos:differential
+> node tests/compare-chronos.mjs /workspace/scratch/0fd78c4973f6/chronos-baseline
+
+PASS exact replay {"corner":0,"depth":3,"B":2,"surfaces":true,"body":true,"adapt":true}
+PASS exact replay {"corner":7,"depth":4,"B":2,"surfaces":false,"body":false,"adapt":true}
+PASS exact replay {"corner":1,"depth":3,"B":4,"surfaces":false,"body":true,"adapt":false}
+PASS exact replay {"corner":6,"depth":3,"B":2,"surfaces":true,"body":false,"adapt":false}
+PASS exact replay {"corner":0,"depth":6,"B":2,"surfaces":false,"body":false,"adapt":false}
+PASS exact replay {"corner":0,"depth":1,"B":4,"surfaces":true,"body":true,"adapt":false}
+6/6 published C0.3 differential replays passed (96 macro windows)
