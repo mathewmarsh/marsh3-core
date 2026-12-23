@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "engine": "0.4.0",
+  "laws": [
+    {
+      "id": "momentum-diffusion",
+      "version": "1.0.0",
+      "sha256": "3bff3387cb6a81fe75c06b31d73f5591b507064984d3b53d9ee08430c526fda5"
+    }
+  ]
+}

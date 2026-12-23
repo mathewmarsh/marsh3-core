@@ -1,4 +1,4 @@
-# Marsh³ Conservation Core — research milestone C0.3
+# Marsh³ Conservation Core — research milestone C0.4
 
 **Development freeze, effective 2026-12-21:** Halt new gameplay features, worlds, material breadth, creature agents, mechanics, cosmetic work and public releases. Only work needed to establish a unified, multiscale, physically auditable engine framework is authorized by this directive. Keep playable MASH v0.5 Machina unchanged until the replacement is validated. Resume feature development only by explicit decision.
 
@@ -45,4 +45,8 @@ See [CHRONOS.md](CHRONOS.md) for the selectable dyadic local-step integrator, ex
 
 ### C0.3-P1 — packed scheduler optimization candidate
 
-See [CHRONOS-PERFORMANCE.md](CHRONOS-PERFORMANCE.md) for CPU profile evidence, packed register and dispatch design, differential testing against published C0.3 and matched physical-time benchmarks. The original C0.3 benchmark in CHRONOS.md is historical. This is an unpushed performance proposal and does not resume gameplay.
+See [CHRONOS-PERFORMANCE.md](CHRONOS-PERFORMANCE.md) for CPU profile evidence, packed register and dispatch design, differential testing against published C0.3 and matched physical-time benchmarks. The original C0.3 benchmark in CHRONOS.md is historical. This was an unpushed performance proposal; C0.4 includes it as a separate precursor candidate without modifying the original C0.3 branch. It does not resume gameplay.
+
+## C0.4 — Nomos (research candidate)
+
+See [NOMOS.md](NOMOS.md) for the dimension-checked JSON law API, immutable profile locks, conservative mixed-resolution face packets, atomic Chronos + Nomos macro boundary, reproducible fixture runner and community review protocol. Sample models and pinned experiments are included under `models/` and `experiments/`. Run `npm run test:nomos` and the replay commands in NOMOS.md. The law-only transport operator is an isolated experiment helper; use `world.stepNomos(dt, profile)` for a full Chronos macro. P1 optimization is included as a precursor candidate without altering the published C0.3 branch. No gameplay change or production integrator switch.

@@ -1,0 +1,154 @@
+{
+  "api": 1,
+  "id": "momentum-diffusion",
+  "version": "1.0.0",
+  "title": "Manufactured momentum-density diffusion",
+  "scope": "internal-mesh-face",
+  "provenance": {
+    "authors": [
+      "Marsh\u00b3 research candidate"
+    ],
+    "license": "See repository LICENSE",
+    "modelStatus": "illustrative",
+    "assumptions": [
+      "Positive ideal-gas cells; constant diffusion coefficient.",
+      "This artificial transport conserves total energy but is not a validated viscous stress/work closure."
+    ],
+    "references": [
+      "NOMOS.md: manufactured gradient and conservation experiments; no empirical validation claimed"
+    ]
+  },
+  "parameters": {
+    "diffusivity": {
+      "value": 0.02,
+      "unit": "m^2/s"
+    }
+  },
+  "flux": {
+    "mass": [
+      "const",
+      0,
+      "kg/(m^2*s)"
+    ],
+    "px": [
+      "mul",
+      [
+        "param",
+        "diffusivity"
+      ],
+      [
+        "div",
+        [
+          "sub",
+          [
+            "var",
+            "left.momentumDensityX"
+          ],
+          [
+            "var",
+            "right.momentumDensityX"
+          ]
+        ],
+        [
+          "var",
+          "distance"
+        ]
+      ]
+    ],
+    "py": [
+      "mul",
+      [
+        "param",
+        "diffusivity"
+      ],
+      [
+        "div",
+        [
+          "sub",
+          [
+            "var",
+            "left.momentumDensityY"
+          ],
+          [
+            "var",
+            "right.momentumDensityY"
+          ]
+        ],
+        [
+          "var",
+          "distance"
+        ]
+      ]
+    ],
+    "pz": [
+      "mul",
+      [
+        "param",
+        "diffusivity"
+      ],
+      [
+        "div",
+        [
+          "sub",
+          [
+            "var",
+            "left.momentumDensityZ"
+          ],
+          [
+            "var",
+            "right.momentumDensityZ"
+          ]
+        ],
+        [
+          "var",
+          "distance"
+        ]
+      ]
+    ],
+    "energy": [
+      "const",
+      0,
+      "J/(m^2*s)"
+    ]
+  },
+  "maxDt": [
+    "mul",
+    [
+      "const",
+      0.1,
+      "1"
+    ],
+    [
+      "div",
+      [
+        "mul",
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ],
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ]
+      ],
+      [
+        "param",
+        "diffusivity"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "api": 1,
+  "id": "momentum-gradient",
+  "title": "Closed mixed-level momentum-gradient experiment",
+  "profileSha256": "5b05ad3d266b3bd2909673f9796c7186905b26b8ca81496591d09b4d3eefb71e",
+  "mode": "transport-only",
+  "mesh": {
+    "length": 2,
+    "blockSize": 1,
+    "gamma": 1.4,
+    "refine": [
+      "r",
+      "r0"
+    ],
+    "initial": {
+      "density": 1,
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "pressure": 10
+    },
+    "overrides": [
+      {
+        "prefix": "r0",
+        "state": {
+          "density": 1,
+          "velocity": [
+            1,
+            0.5,
+            -0.25
+          ],
+          "pressure": 10
+        }
+      }
+    ]
+  },
+  "dt": 0.02,
+  "steps": 4,
+  "assertions": [
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 0,
+      "min": -1e-10,
+      "max": 1e-10
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 1,
+      "min": -1e-10,
+      "max": 1e-10
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 2,
+      "min": -1e-10,
+      "max": 1e-10
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 3,
+      "min": -1e-10,
+      "max": 1e-10
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "min": -1e-10,
+      "max": 1e-10
+    },
+    {
+      "metric": "absoluteTransfer",
+      "key": null,
+      "component": 1,
+      "min": 0.001,
+      "max": 1
+    },
+    {
+      "metric": "region",
+      "key": "r0",
+      "component": 1,
+      "min": 0.9,
+      "max": 0.9999
+    }
+  ]
+}

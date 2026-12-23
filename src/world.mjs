@@ -3,6 +3,7 @@ import {OctreeMesh} from './octree.mjs';
 import {GravitySystem} from './gravity.mjs';
 import {InterfaceRegistry} from './interfaces.mjs';
 import {stepSubcycled} from './chronos.mjs';
+import {stepNomos} from './nomos.mjs';
 
 // Common inventory for independent solver owners in one inertial frame.
 // No global time integration is implied. Coupling is only at synchronized time
@@ -15,7 +16,7 @@ export class ConservationWorld {
     this.mesh=mesh;this.bodies=bodies;
     this.interfaces=new InterfaceRegistry(mesh,interfaces);
     this.ledger=new Ledger(this.inventory());
-    this.lastChronos=null;
+    this.lastChronos=null;this.lastNomos=null;
   }
   inventory(){return sum([this.mesh.inventory(),this.bodies.inventory(),this.interfaces.inventory()]);}
   audit(scales){return this.ledger.audit(this.inventory(),scales);}
@@ -43,6 +44,7 @@ export class ConservationWorld {
     }
   }
   stepSubcycled(dt){return stepSubcycled(this,dt);}
+  stepNomos(dt,profile){return stepNomos(this,dt,profile);}
   refine(key){return this.adapt('refine',key);}
   coarsen(key){return this.adapt('coarsen',key);}
   // Reference integrator uses a shared CFL-constrained step, without

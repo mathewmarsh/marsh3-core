@@ -1,0 +1,115 @@
+{
+  "api": 1,
+  "id": "energy-diffusion",
+  "version": "1.0.0",
+  "title": "Manufactured internal-energy density diffusion",
+  "scope": "internal-mesh-face",
+  "provenance": {
+    "authors": [
+      "Marsh\u00b3 research candidate"
+    ],
+    "license": "See repository LICENSE",
+    "modelStatus": "illustrative",
+    "assumptions": [
+      "Positive ideal-gas cells; first-order, explicit barrier splitting.",
+      "Illustrative diffusion of internal-energy density; not temperature-based Fourier conduction.",
+      "Constant diffusivity in SI. No claim of measured material properties."
+    ],
+    "references": [
+      "NOMOS.md: manufactured gradient and conservation experiments; no empirical validation claimed"
+    ]
+  },
+  "parameters": {
+    "diffusivity": {
+      "value": 0.02,
+      "unit": "m^2/s"
+    }
+  },
+  "flux": {
+    "mass": [
+      "const",
+      0,
+      "kg/(m^2*s)"
+    ],
+    "px": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "py": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "pz": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "energy": [
+      "mul",
+      [
+        "param",
+        "diffusivity"
+      ],
+      [
+        "div",
+        [
+          "sub",
+          [
+            "var",
+            "left.internalEnergyDensity"
+          ],
+          [
+            "var",
+            "right.internalEnergyDensity"
+          ]
+        ],
+        [
+          "var",
+          "distance"
+        ]
+      ]
+    ]
+  },
+  "maxDt": [
+    "mul",
+    [
+      "const",
+      0.1,
+      "1"
+    ],
+    [
+      "div",
+      [
+        "mul",
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ],
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ]
+      ],
+      [
+        "param",
+        "diffusivity"
+      ]
+    ]
+  ]
+}

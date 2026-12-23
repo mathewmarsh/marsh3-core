@@ -1,0 +1,122 @@
+{
+  "api": 1,
+  "engine": "0.4.0",
+  "experiment": "mixed-gradient",
+  "experimentSha256": "05a792c917d882bf69d434cddfbb9fe5372842d00f3c15a9ed4944085a05f702",
+  "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60",
+  "mode": "transport-only",
+  "cells": 15,
+  "steps": 4,
+  "elapsed": 0.08,
+  "initial": [
+    8,
+    0,
+    0,
+    0,
+    225.00000000000006
+  ],
+  "final": [
+    8,
+    0,
+    0,
+    0,
+    225.00000000000006
+  ],
+  "mixedFaces": 12,
+  "maxResidual": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "absoluteTransfer": [
+    0,
+    0,
+    0,
+    0,
+    0.1599353015534934
+  ],
+  "ledgerAudit": {
+    "actual": [
+      8,
+      0,
+      0,
+      0,
+      225.00000000000006
+    ],
+    "expected": [
+      8,
+      0,
+      0,
+      0,
+      225.00000000000006
+    ],
+    "residual": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "normalized": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sources": {}
+  },
+  "assertions": [
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 0,
+      "min": -1e-12,
+      "max": 1e-12,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "mixedFaces",
+      "key": null,
+      "component": 0,
+      "min": 12,
+      "max": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "metric": "absoluteTransfer",
+      "key": null,
+      "component": 4,
+      "min": 0.1,
+      "max": 1,
+      "actual": 0.1599353015534934,
+      "passed": true
+    },
+    {
+      "metric": "region",
+      "key": "r0",
+      "component": 4,
+      "min": 49,
+      "max": 49.99,
+      "actual": 49.840638431641615,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "stateSha256": "47a8b91abe77a31a7709522d952f5362cf56cd229323ddb7bfcf849cb5179f08",
+  "replaySha256": "244407e38ccc1838cf90334dc51d718ab7b5207c57b3674d8f2604196de3b9ef",
+  "assurance": "authored assertions and deterministic replay, not scientific validation"
+}

@@ -1,0 +1,166 @@
+{
+  "api": 1,
+  "engine": "0.4.0",
+  "experiment": "chronos-gradient",
+  "experimentSha256": "e85c001c6bce696fed4018618349cd1e62a1beaee7920ef300ed69f1cc818486",
+  "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60",
+  "mode": "chronos+laws",
+  "cells": 15,
+  "steps": 5,
+  "elapsed": 0.005,
+  "initial": [
+    8,
+    0,
+    0,
+    0,
+    225.00000000000006
+  ],
+  "final": [
+    8,
+    0.04945877799355329,
+    0.04945877799355329,
+    0.049458777993553284,
+    225.00000000000009
+  ],
+  "mixedFaces": 12,
+  "maxResidual": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "absoluteTransfer": [
+    0,
+    0,
+    0,
+    0,
+    0.00995303221398209
+  ],
+  "ledgerAudit": {
+    "actual": [
+      8,
+      0.04945877799355329,
+      0.04945877799355329,
+      0.049458777993553284,
+      225.00000000000009
+    ],
+    "expected": [
+      8,
+      0.04945877799355329,
+      0.04945877799355329,
+      0.04945877799355329,
+      225.00000000000006
+    ],
+    "residual": [
+      0,
+      0,
+      0,
+      -6.938893903907228e-18,
+      2.842170943040401e-14
+    ],
+    "normalized": [
+      0,
+      0,
+      0,
+      6.938893903907228e-18,
+      1.2631870857957334e-16
+    ],
+    "sources": {
+      "stationary wall reaction": [
+        0,
+        0.04945877799355329,
+        0.04945877799355329,
+        0.04945877799355329,
+        0
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 0,
+      "min": -1e-12,
+      "max": 1e-12,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 2.842170943040401e-14,
+      "passed": true
+    },
+    {
+      "metric": "mixedFaces",
+      "key": null,
+      "component": 0,
+      "min": 12,
+      "max": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "metric": "absoluteTransfer",
+      "key": null,
+      "component": 4,
+      "min": 0.0001,
+      "max": 1,
+      "actual": 0.00995303221398209,
+      "passed": true
+    },
+    {
+      "metric": "ledgerResidual",
+      "key": null,
+      "component": 0,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "ledgerResidual",
+      "key": null,
+      "component": 1,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "ledgerResidual",
+      "key": null,
+      "component": 2,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "ledgerResidual",
+      "key": null,
+      "component": 3,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": -6.938893903907228e-18,
+      "passed": true
+    },
+    {
+      "metric": "ledgerResidual",
+      "key": null,
+      "component": 4,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 2.842170943040401e-14,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "stateSha256": "747a11ba3400f15ed4def980e7dcde073c0cf5c446f4c0f576cf1f80f698b255",
+  "replaySha256": "db730ead76909e7065343b179a9f51c84501134c96053d36e278405f1c3c7aa7",
+  "assurance": "authored assertions and deterministic replay, not scientific validation"
+}

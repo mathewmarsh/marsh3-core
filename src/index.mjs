@@ -9,3 +9,6 @@ export * from './interfaces.mjs';
 export * from './langmuir.mjs';
 export * from './dyadic-index.mjs';
 export * from './block-mesh.mjs';
+
+export {NOMOS_API,NOMOS_ENGINE,canonicalJSON,sha256JSON,loadNomosProfile,applyNomosTransport} from './nomos.mjs';
+export {runNomosExperiment} from './nomos-experiment.mjs';

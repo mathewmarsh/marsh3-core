@@ -1,0 +1,140 @@
+{
+  "api": 1,
+  "engine": "0.4.0",
+  "experiment": "momentum-gradient",
+  "experimentSha256": "c4db51cf6e5e5de7688d0e77e52f423288eefbf23c7ea18d7f43014123b692f3",
+  "profileSha256": "5b05ad3d266b3bd2909673f9796c7186905b26b8ca81496591d09b4d3eefb71e",
+  "mode": "transport-only",
+  "cells": 15,
+  "steps": 4,
+  "elapsed": 0.08,
+  "initial": [
+    8,
+    1,
+    0.5,
+    -0.25,
+    200.65625000000006
+  ],
+  "final": [
+    8,
+    1,
+    0.5,
+    -0.25,
+    200.65625000000006
+  ],
+  "mixedFaces": 12,
+  "maxResidual": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "absoluteTransfer": [
+    0,
+    0.006397412062139733,
+    0.0031987060310698667,
+    0.0015993530155349333,
+    0
+  ],
+  "ledgerAudit": {
+    "actual": [
+      8,
+      1,
+      0.5,
+      -0.25,
+      200.65625000000006
+    ],
+    "expected": [
+      8,
+      1,
+      0.5,
+      -0.25,
+      200.65625000000006
+    ],
+    "residual": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "normalized": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sources": {}
+  },
+  "assertions": [
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 0,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 1,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 2,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 3,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "min": -1e-10,
+      "max": 1e-10,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "metric": "absoluteTransfer",
+      "key": null,
+      "component": 1,
+      "min": 0.001,
+      "max": 1,
+      "actual": 0.006397412062139733,
+      "passed": true
+    },
+    {
+      "metric": "region",
+      "key": "r0",
+      "component": 1,
+      "min": 0.9,
+      "max": 0.9999,
+      "actual": 0.9936255372656639,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "stateSha256": "497bfacf0eb8229f37c0bd71637a931353eb4795435359e816e12106a99d8d75",
+  "replaySha256": "e4d1e49f538d69f8016274adcdb8166949a4b7c3ff9763fa4eff588de9ebdd92",
+  "assurance": "authored assertions and deterministic replay, not scientific validation"
+}
