@@ -1,4 +1,4 @@
-# Marsh³ Conservation Core — research milestone C0.6
+# Marsh³ Conservation Core — research milestone C0.7
 
 **Development freeze, effective 2026-12-21:** Halt new gameplay features, worlds, material breadth, creature agents, mechanics, cosmetic work and public releases. Only work needed to establish a unified, multiscale, physically auditable engine framework is authorized by this directive. Keep playable MASH v0.5 Machina unchanged until the replacement is validated. Resume feature development only by explicit decision.
 
@@ -58,3 +58,7 @@ See [EMPIRICA.md](EMPIRICA.md) for shared comparison protocols, source-record an
 ## C0.6 — Agora (research candidate)
 
 See [AGORA.md](AGORA.md) for offline signed event exchange, versioned model namespaces, independent reproduction receipts, peer review, local trust policies and the read-only browser inspector. Run `npm run agora -- demo` or `npm run test:agora`. No Empirica source or pinned study is changed; no gameplay release.
+
+## C0.7 — Synthesis (experimental integration)
+
+See [SYNTHESIS.md](SYNTHESIS.md) for the touch-first, replayable physics workbench. This separate UI integration is the only exception to the gameplay freeze. No production gameplay merge. Run `npm run test:synthesis` and `node tools/build-synthesis.mjs synthesis-dist`.
