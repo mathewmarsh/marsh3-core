@@ -1,0 +1,2 @@
+{"cells":71,"frames":2000,"faces":48,"uncachedGeometryMs":46.187,"cachedLookupMs":0.302,"geometryBuilds":1,"medianMacroMs":2.42,"p95MacroMs":5.95}
+{"cells":498,"frames":2000,"faces":180,"uncachedGeometryMs":141.406,"cachedLookupMs":0.09,"geometryBuilds":1,"medianMacroMs":10.419,"p95MacroMs":15.215}

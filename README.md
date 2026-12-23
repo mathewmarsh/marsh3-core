@@ -1,4 +1,4 @@
-# Marsh³ Conservation Core — research milestone C0.7
+# Marsh³ Conservation Core — research milestone C0.8
 
 **Development freeze, effective 2026-12-21:** Halt new gameplay features, worlds, material breadth, creature agents, mechanics, cosmetic work and public releases. Only work needed to establish a unified, multiscale, physically auditable engine framework is authorized by this directive. Keep playable MASH v0.5 Machina unchanged until the replacement is validated. Resume feature development only by explicit decision.
 
@@ -62,3 +62,7 @@ See [AGORA.md](AGORA.md) for offline signed event exchange, versioned model name
 ## C0.7 — Synthesis (experimental integration)
 
 See [SYNTHESIS.md](SYNTHESIS.md) for the touch-first, replayable physics workbench. This separate UI integration is the only exception to the gameplay freeze. No production gameplay merge. Run `npm run test:synthesis` and `node tools/build-synthesis.mjs synthesis-dist`.
+
+## C0.8 — Praxis (private playtest)
+
+See [PRAXIS.md](PRAXIS.md) for the privately deployed worker-backed interface, touch compatibility, measured geometry reuse, verification and test instructions. Original Core and C0.7 journal semantics remain unchanged.
