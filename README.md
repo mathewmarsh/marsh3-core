@@ -66,3 +66,7 @@ See [SYNTHESIS.md](SYNTHESIS.md) for the touch-first, replayable physics workben
 ## C0.8 — Praxis (private playtest)
 
 See [PRAXIS.md](PRAXIS.md) for the privately deployed worker-backed interface, touch compatibility, measured geometry reuse, verification and test instructions. Original Core and C0.7 journal semantics remain unchanged.
+
+## C0.9 — Hydros
+
+[HYDROS.md](HYDROS.md): playable, chunk-spanning conservative river flow and geometry-derived 3D rigid voxel solids. The 212 C0.8 checks remain unchanged; 20 Hydros checks add analytic buoyancy, momentum exchange, multi-body travel, checkpoint and scaling validation (232 total). Run `npm test` or `node tools/build-hydros.mjs hydros-dist`. Hydros uses depth-averaged flow and approximate contacts; it is not full 3D CFD, validated field hydrology or the final adaptive cross-scale engine. All earlier lab routes remain available.

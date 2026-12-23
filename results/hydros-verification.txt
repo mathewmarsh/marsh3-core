@@ -1,0 +1,269 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> marsh3-conservation-core@0.9.0 test
+> node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs && node tests/nomos.mjs && node tests/empirica.mjs && node tests/agora.mjs && node tests/synthesis.mjs && node tests/praxis.mjs && node tests/hydros.mjs
+
+PASS State carries extensive mass, 3D momentum and total energy
+PASS Paired transfer is conservative and invalid transfer rolls back
+PASS Named external injection is budgeted, unexplained drift is detected
+PASS Scale codec transforms AU/solar-mass/day quantities through SI
+PASS Galilean boost transforms momentum and total energy reversibly
+PASS Balanced drag transfers equal/opposite impulse and deposits heat
+PASS Octree refinement preserves inventory and occupies eight children
+PASS Mixed-level topology covers all six faces with no gaps
+PASS Octree lookup returns correct child; outside returns null
+PASS Coarsening retains mass, momentum and energy, thermalizes unresolved velocities
+PASS Uniform stationary gas stays stationary across mixed-resolution seams
+  max normalized residual 1.421e-16
+PASS 3D pressure disturbance propagates across coarse/fine interface conservatively
+PASS Reflecting walls exchange impulse but no mass or energy
+PASS Oversized time step fails without changing the inventory or ledger
+PASS Refinement and coarsening after propagation retain budget
+PASS Deeply nested root represents scale without volume allocation
+PASS Gravity force is equal and opposite; potential counted exactly once
+  peak relative energy error 2.188e-8 relative momentum drift 1.964e-16 relative angular drift 3.220e-15
+PASS Ten-year Sun–Earth orbit stays within energy and momentum tolerances
+PASS Smaller gravitational step improves orbital energy error
+PASS Common ledger audits actual mesh–body momentum and heat exchange
+PASS Coupling fails on unsynchronized clocks or outside mesh
+PASS Composite step rollback preserves particle and mesh clock on CFL failure
+PASS Local frames preserve centimetres at astronomical global offsets
+PASS Random mixed-resolution topology and repeated adaptation conserve inventory
+PASS Randomized inter-owner drag remains conservative over repeated exchanges
+PASS Composite solver rejects unsynchronized step before mutation
+PASS Flux register reconciles independent coarse and subcycled fine face estimates
+PASS Incomplete flux interval cannot silently consume or mutate coarse state
+
+28/28 conservation checks passed
+PASS Adsorption removes species from the bulk, adds it to support, releases heat
+PASS Surface binding energy is counted once and bound mass is not double counted
+PASS Finite-site capacity; enormous step cannot oversaturate
+PASS Adsorption cannot exhaust more species than present
+  equilibrium coverage 0.649218941 mass-balance residual [ 5.329070518200751e-16, 0, 0, 0, 1.1368683772161603e-16 ]
+PASS Reversible equilibrium agrees with Langmuir coverage using final concentration
+PASS Desorption releases mass and consumes heat; same conserved inventory
+PASS Insufficient desorption energy rejects without partially changing owners
+PASS Motion transfer preserves XYZ momentum and total energy
+PASS Homogeneous interface subdivision preserves aggregate capacity and trajectory
+  half-step error ratio 0.5097
+PASS First-order temporal convergence toward a small-step reference
+PASS Invalid capacity, species mass and timestep are rejected
+PASS Pure-species bulk and initially empty bulk support reversible transfer
+12/12 adsorption checks passed
+PASS Surface patches own their physical inventories exactly once in the world ledger
+PASS Duplicate IDs and duplicate boundary ownership are rejected
+  bound mass 0.149902121 normalized residual 3.553e-17
+PASS Actual Euler world step adsorbs gas into interface and accounts energy
+PASS Stationary surface reaction impulse is externally accounted for
+PASS Desorption spends substrate energy and adds gas at a fixed surface
+PASS Surface capacity is bounded and zero-rate surfaces are inert
+PASS World refinement divides boundary area into four actual 2D children
+PASS Uneven occupancy coarsens by extensive sums rather than averaging coverage
+PASS Topology-only direct mesh change reconciles before synchronized step
+PASS Interior refinements do not duplicate exterior surface owners
+PASS All six face orientations, corner cells, and mixed levels remain conservative
+PASS Composite rollback after Euler and body advancement on insufficient desorption heat
+PASS Invalid clock and invalid checkpoint reject atomically
+PASS Coupled reference supports microscopic geometry and preserves area-scaled quantities
+PASS Deterministic repeated world refinement, reaction, and restriction
+15/15 interface checks passed
+PASS Dyadic integer addresses round trip through all supported depths
+PASS Fixed-size resident blocks own typed cell states, not duplicated parent data
+PASS Conservative nonuniform prolongation and restriction recover every parent cell
+PASS Boundary and coarse/fine face table matches the independent plane-overlap reference
+PASS Explicit neighbor query is reciprocal, area-conservative, and 2:1 face balanced
+PASS Balance closure automatically refines a coarse adjacent block
+PASS Coarsening that would violate balance rejects without changing topology or state
+PASS Budget and max level reject even a partial balancing cascade atomically
+PASS Highly refined sparse corner does not allocate a uniform finest grid
+PASS Seeded randomized mixed-depth adaptations preserve area, balance and inventory
+  maximum absolute cell difference 2.842e-14
+PASS Packed Euler kernel matches reference CFL and cell trajectories on mixed meshes
+PASS Uniform stationary gas has no spurious motion across mixed-level faces
+PASS Packed Euler CFL rejection is transactional
+PASS Cached face topology and scratch storage survive normal ticks without rebuild
+PASS Block surface refinement uses four children per physical parent face
+PASS Coupled surface physics and conservative restriction preserve inventories on blocks
+  combined six-surface normalized residual 3.638e-17
+PASS All six active surfaces preserve budgets through automatic balancing and reaction
+PASS Block and reference worlds match on shared interface topology and coupled ticks
+PASS Interface failure restores packed volume, surface, clocks and ledger
+PASS World adaptation restores block topology if interface remapping rejects
+PASS Microscopic length uses physical surface area and conserves extensive state
+21/21 topology checks passed
+PASS Exact register rejects duplicate quadrants even with matching total area-time
+PASS Register rejects partial overlap, fractional, reversed, out-of-window and anonymous patches atomically
+PASS Independent tilings and nonuniform flux reconcile signed five-component budget
+PASS Nonphysical reflux does not mutate state or consume register
+PASS Uniform level matches independent synchronous packed kernel including surface split
+PASS Three levels advance 1:2:4 with integer clocks and fewer cell updates than synchronized finest stepping
+PASS Mixed stationary gas remains stationary across every orientation and depth
+  normalized residual 3.552714e-18
+PASS All five components conserve during nonuniform multilevel transport and wall reactions
+PASS Deterministic replay is bit-identical for state, ledger, clocks and diagnostics
+  six-surface normalized residual 1.776357e-18
+PASS All six surface owners update on their cell-local clocks and retain separate inventories
+PASS Adaptation at a synchronization boundary remaps surface owners and rebuilds time plan
+PASS Invalid macro CFL, unsupported reference mesh and unsynchronized owner reject before physical mutation
+PASS A genuinely nonphysical surface stage rolls back full macro including already advanced fine owners
+PASS Evolving fine reaction can tighten CFL mid-macro and triggers atomic rejection
+PASS Injected failure after several fine surface advances rolls back and clean retry equals replay
+PASS Failure after the entire mesh schedule and gravity mutation restores all physical owners and ledger
+PASS Unrepresentable local clock is rejected, without advancing an owner
+PASS Microscopic geometry retains scaled conservation
+18/18 Chronos contract checks passed
+Temporal fixed mesh {"T":0.06,"steps":[8,16,32],"referenceSynchronousSteps":512,"L1ExtensiveScaled":[0.0013356021576391595,0.0006507479585739814,0.0003132110054799855],"rates":[1.0373195432121691,1.0549639744895103]}
+PASS Subcycling approaches synchronous time-continuous semi-discrete solution at first order
+Smooth exact stationary entropy solution {"T":0.08,"results":[{"B":1,"cells":15,"steps":5,"error":0.03494101732781815,"residual":8.673617379884035e-19},{"B":2,"cells":120,"steps":9,"error":0.02001732981097261,"residual":8.673617379884035e-19},{"B":4,"cells":960,"steps":18,"error":0.010811872039968163,"residual":4.336808689942018e-19}]}
+PASS Smooth exact Euler profile converges under mixed spatial refinement
+Exploratory higher-frequency sinusoidal entropy profile {"T":0.08,"results":[{"B":1,"cells":15,"steps":5,"error":0.03635918369470727,"residual":1.1102230246251565e-16},{"B":2,"cells":120,"steps":9,"error":0.0345206681829254,"residual":8.673617379884035e-19},{"B":4,"cells":960,"steps":18,"error":0.03987528164240043,"residual":2.2176710947182834e-19},{"B":8,"cells":7680,"steps":36,"error":0.024158374659682433,"residual":1.0945323342646297e-19}]}
+Sod shock tube crossing mixed-resolution boundary {"T":0.12,"starPressure":0.3031301780506468,"starVelocity":0.9274526200489499,"results":[{"B":1,"cells":36,"steps":6,"densityL1":0.03278466968029688,"residual":7.401486830834377e-17},{"B":2,"cells":288,"steps":13,"densityL1":0.043826138879867825,"residual":7.401486830834377e-17},{"B":4,"cells":2304,"steps":25,"densityL1":0.034238194081338304,"residual":1.1102230246251565e-16},{"B":8,"cells":18432,"steps":51,"densityL1":0.026806982628633656,"residual":7.401486830834377e-17}]}
+PASS Sod density error decreases across the three finer grids (coarsest pre-asymptotic point retained)
+3/3 Chronos numerical accuracy checks passed
+PASS Packed registers reproduce public reference packets and corrections across group, side, quadrant, half and sign
+PASS Packed overlap, missing coverage, invalid IDs, invalid timing and nonfinite packets leave totals and masks unchanged
+PASS Packed accumulated overflow rejects atomically, and abort/reset cannot retain stale coverage or rates
+PASS Reentrant local stepping is rejected and complete transaction remains retryable
+4/4 packed scheduler/register checks passed
+PASS Manifest with reordered JSON keys and whitespace has canonical content identity
+PASS Profile lock pins every manifest byte semantically, including provenance and parameters
+PASS Duplicate law IDs, versions, unknown API/scope, unsupported status rejected
+PASS Unknown fields, unsafe ops and private-state access rejected without evaluation
+PASS Flux dimensions and arithmetic dimensions checked
+PASS Expression depth and complexity limits enforced
+PASS Profiles and manifests are immutable; forged profiles rejected
+PASS Uniform intensive state gives zero transfer on heterogeneous cells
+PASS Area, direction and exact manufactured one-step transfer across 12 AMR subfaces
+PASS Opposite geometric orientation reverses flux correctly without changing transferred amount
+PASS Every conserved component receives paired signed packets
+PASS Composition is order-independent and laws share a frozen pre-stage state
+PASS Author-declared local timestep bound enforced atomically
+PASS Division by zero and overflow reject before any committed state
+PASS Inadmissible material state rejects whole staged face exchange
+PASS Empty profile is observationally identical to original Chronos physical state
+PASS Chronos + Nomos synchronizes owners and reconciles wall impulse ledger
+PASS Failed Nomos law rolls back Chronos mesh, body, surfaces, ledger, clocks and reports; retry exact
+PASS Wall-free and surface-free rollback restores interface clock
+PASS Refinement and coarsening after Nomos preserve inventory and re-evaluate geometry
+PASS Three independent fixture files reproduce expected assertions and exact same-runtime replay
+PASS Tampered fixture/profile pins and malformed geometry fail closed
+PASS Failed author-specified assertion is reported rather than recast as success
+23/23 Nomos contract and replay checks passed
+PASS Independent analytic reference deterministically regenerates within binary64 tolerance
+PASS Competing candidates discriminate known reference and falsify two wrong predictions
+PASS Same protocol, reference, packages and runtime reproduce exact receipt
+PASS Candidate package ordering cannot change protocol-ordered evaluation or result
+PASS Hash pin rejects a post-hoc primary tolerance change
+PASS Re-registering broad tolerances yields non-discrimination, not an arbitrary winner
+PASS Changed source build fingerprint rejects an otherwise unchanged study
+PASS Tampered embedded raw reference artifact rejected by SHA-256
+PASS Observation must match cited record value, uncertainty and unit
+PASS Condition digest rejects reusing measurement from different initial state or time
+PASS Changed observations with consistent new artifact require a new lock
+PASS Missing, duplicate or extra reference observations rejected
+PASS Invalid measurement units or conflicting selectors rejected
+PASS Model package tampering, omitted profile and duplicate candidate physics rejected
+PASS Insufficient precision stays inconclusive and cannot support a model
+PASS A diagnostic mismatch is reported but cannot silently redefine the primary hypothesis
+PASS Timestep sensitivity outside predeclared bound is numerical uncertainty, not falsification
+PASS Timestep check cannot compare different physical duration, mesh or observable
+PASS Contract failure remains a failed execution, never observational rejection
+PASS Exact report replay and separate scientific result identity across runtime metadata
+PASS Tampered report or stale result hash rejected; rehashed forged conclusion still fails replay
+PASS CLI verifies fresh same-runtime replay with actual pinned source fingerprint
+22/22 Empirica evidence and falsifiability checks passed
+PASS Ed25519 signs exact canonical event and exposes only public key
+PASS Payload, event domain, signature and public key tampering rejected
+PASS Mismatched private and public keys cannot issue a valid attestation
+PASS Merge is commutative, idempotent and deduplicates standalone signed fragments
+PASS Tampered registry is rejected before any governance evaluation
+PASS Incomplete fragments survive merge but cannot authorize a model
+PASS Pinned study is actually replayed and distinct trusted peers satisfy quorum
+PASS Author and curator cannot certify their own work even if locally trusted for peer roles
+PASS One trusted key cannot occupy both approval and reproduction quorum seats
+PASS Untrusted reviewer is retained but does not count toward acceptance
+PASS Evidence curator must be trusted and distinct from model author
+PASS Research-only synthetic evidence cannot satisfy an empirical-only policy
+PASS Different source build is unavailable, not falsified or approved
+PASS Rehashed forged report is caught by actual rerun even with valid curator signature
+PASS Review approval requires affirmative scope, source, method and conflict checklist
+PASS Trusted rejection blocks even when positive quorum otherwise exists
+PASS Superseding review explicitly resolves prior rejection; old negative event remains
+PASS Missing review predecessor prevents acceptance; signed history fork is not resolved by sorting
+PASS Unresolved reproduction mismatch vetoes until same key signs a successor
+PASS A reproduction receipt cannot target a different scientific result or claim inconsistent equality
+PASS New versions retain historic library entry but do not inherit prior scientific acceptance
+PASS Duplicate/forked versions and missing ancestry are quarantined
+PASS Unrelated authors may publish same model name without overriding original namespace
+PASS Verified contradictory study blocks a nonmatching physical hypothesis without popularity vote
+PASS A valid signature does not validate the release profile digest
+PASS Policy revocation is local, versioned by digest and does not erase historical events
+PASS Governance decision receipt is reproducible and tampering is detectable
+PASS One-command public demo executes verified review workflow without leaking private keys
+PASS CLI creates exclusive local signing keys and publishes via a new registry file
+PASS Viewer fingerprint source list covers every historical Empirica module
+30/30 Agora library and governance checks passed
+PASS Real mesh presets initialize a balanced mixed-scale chamber with positive states
+PASS Slice covers the unit rectangle exactly at every sampled depth
+PASS Slice coordinate picking addresses actual solver leaf, outside is null
+PASS Heat brush adds volume-scaled energy and explicit author ledger delta, mass and momentum unchanged
+PASS Cooling preserves positive gas and accounts removed heat
+PASS Invalid brush is atomic: no partial heat or journal write
+PASS Refinement and coarsening are actual conservative topology changes
+PASS Invalid adaptation preserves actual state and journal
+PASS Chronos plus Nomos advances synchronized clocks and audits wall impulse
+PASS Two pinned profiles produce distinct actual state with both conserving
+PASS Mixed edit, topology, step, profile switch exact independently replayed digest
+PASS Consecutive steps compact journal without changing replay
+PASS Tampered receipt and profile pins reject
+PASS Excess replay steps and extra command fields reject up front
+PASS Undo reconstructs prior journal without replaying removed operation
+PASS Brush selects continuous path, commits once on release
+PASS Pinch cancels pending edit, lifting either finger cannot commit
+PASS Cancelled contact never commits brush
+PASS Navigation pans without authoring
+PASS Third contact and remaining single finger never produce edit
+20/20 Synthesis integration and gesture checks passed
+PASS Praxis engine preserves exact Synthesis receipt after authored edits, evolution and topology
+PASS Geometry transmitted only when the actual topology changes
+PASS Snapshot field values exactly match all solver values; picks match actual dyadic leaf
+PASS Transferred buffer does not alias physical state
+PASS Cached slice geometry covers entire plane, repeated state values do not rebuild
+PASS Cube projects true boundary faces and painter depth is sorted at arbitrary orbit angles
+PASS Palette lookup is bounded and uses correct color endpoints and monotonic buckets
+PASS Adaptive time batches commit at most eight macros and preserve exact physical replay
+PASS Failed restore leaves live experiment unchanged
+PASS Compatibility transport serializes concurrent requests and keeps exact receipts
+PASS Real worker thread protocol preserves exact receipt and updates after topology changes
+PASS Worker creation failure falls back before state creation only
+PASS Pointer capture, release and lost-capture cannot commit twice
+PASS Two simultaneous touch contacts cancel pending edits with Pointer Events
+PASS Legacy touch fallback suppresses native canvas gestures and never commits a pinch
+PASS Cancelled touch and orientation reset cannot commit a stale stroke
+16/16 Praxis performance boundary and input checks passed
+PASS Hydros: axis-aligned submerged cube fraction and center
+PASS Hydros: rotated submerged cube symmetry
+PASS Hydros: geometry-derived material mass and displacement
+PASS Hydros: sealed cavities displace water, open ones do not
+PASS Hydros: disconnected and duplicate geometry rejected
+PASS Hydros: calm tank has exact well-balanced rest state
+PASS Hydros: wood cube floats at Archimedes equilibrium
+PASS Hydros: ballasted stone sinks and contacts bed
+PASS Hydros: tilted raft develops restoring torque
+PASS Hydros: hydro drag exchanges horizontal momentum
+PASS Hydros: finite-volume wave exchanges water across chunk seam
+PASS Hydros: extension preserves existing fluid state and inventory ledger
+   81.00 s 352 m [
+  [ 'Canoe', 3, '103.6' ],
+  [ 'Raft', 4, '104.7' ],
+  [ 'Log', 3, '103.4' ]
+] 1.7881087135226556e-15
+PASS Hydros: three independent hulls traverse multiple chunks and extend river
+PASS Hydros: cross-seam contact conserves solid momentum
+PASS Hydros: invalid launch is atomic
+PASS Hydros: checkpoint restores exact state and deterministic continuation
+PASS Hydros: checkpoint digest rejects tampering
+PASS Hydros: snapshot field buffers detached from solver storage
+PASS Hydros: compatibility transport reproduces direct engine
+PASS Hydros: maximum resident reach bounded and continuous
+20/20 Hydros checks passed
