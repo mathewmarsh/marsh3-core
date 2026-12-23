@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "id": "two-compartment-reference",
+  "title": "Independent manufactured two-compartment decay",
+  "sources": [
+    {
+      "id": "analytic-decay",
+      "kind": "analytic",
+      "citation": "studies/diffusion/generate-reference.mjs; closed-form derivation embedded in artifact",
+      "authors": [
+        "Marsh³ research candidate"
+      ],
+      "license": "See repository LICENSE",
+      "method": "Closed-form solution of the specified two-compartment ODE. Math.exp evaluation in IEEE-754 binary64. No simulated outputs used.",
+      "independence": "Algorithmically independent from the candidate solver; authored in the same research milestone, not an independent laboratory or reviewer.",
+      "limitations": "Synthetic fixed-topology reference with declared D=0.02; decimal input and floating-point rounding; no empirical physical measurements.",
+      "artifact": {
+        "mediaType": "application/vnd.marsh3.reference+json",
+        "text": "{\n  \"derivation\": \"Equal unit-volume cells, normal spacing 1 m. D=0.02 m²/s is declared by this manufactured reference, not fitted to observations. Heat-like energy transfer obeys dqH/dt = -D(qH-qC)/h² and dqC/dt = -dqH/dt. qH(0)=50 J, qC(0)=25 J. Exact qH(t)=37.5+12.5 exp(-0.04t) J. Total energy change = 0 J. Transverse symmetry and an insulated exterior; compares the continuous-time solution of this fixed semi-discrete problem, not continuum diffusion or empirical conductivity.\",\n  \"records\": [\n    {\n      \"id\": \"half-hot\",\n      \"value\": 49.75248341633444,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"201e4b902428f9d120361347b7683cb76a29a810b3c49e57f40b9c4e981b8796\"\n    },\n    {\n      \"id\": \"half-balance\",\n      \"value\": 0,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"f4001bca9442fd2779764906643662823fc672cf0b9b04858328eec48a3bc243\"\n    },\n    {\n      \"id\": \"one-coarse-hot\",\n      \"value\": 49.50986798940404,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"38f0b87cca9c92f2e45c8681cd504c446be96a51be2c017c12be10b7011c892e\"\n    },\n    {\n      \"id\": \"one-coarse-balance\",\n      \"value\": 0,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"0e0bbf5c631a7c2baecc4aaca3062477743960a8a71265495bece798ec3f0ec3\"\n    },\n    {\n      \"id\": \"one-fine-hot\",\n      \"value\": 49.50986798940404,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"38f0b87cca9c92f2e45c8681cd504c446be96a51be2c017c12be10b7011c892e\"\n    },\n    {\n      \"id\": \"one-fine-balance\",\n      \"value\": 0,\n      \"uncertainty\": 0,\n      \"unit\": \"J\",\n      \"conditionSha256\": \"0e0bbf5c631a7c2baecc4aaca3062477743960a8a71265495bece798ec3f0ec3\"\n    }\n  ]\n}\n",
+        "sha256": "09a76db426b07963c8988c5f03b85e9766dbc3281f7a60b9a37b02cc62f78ebb"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "half-hot",
+      "sourceId": "analytic-decay",
+      "record": "half-hot",
+      "value": 49.75248341633444,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "half-balance",
+      "sourceId": "analytic-decay",
+      "record": "half-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-coarse-hot",
+      "sourceId": "analytic-decay",
+      "record": "one-coarse-hot",
+      "value": 49.50986798940404,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-coarse-balance",
+      "sourceId": "analytic-decay",
+      "record": "one-coarse-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-fine-hot",
+      "sourceId": "analytic-decay",
+      "record": "one-fine-hot",
+      "value": 49.50986798940404,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-fine-balance",
+      "sourceId": "analytic-decay",
+      "record": "one-fine-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    }
+  ]
+}

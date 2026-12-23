@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "engine": "0.5.0",
+  "nomosEngine": "0.4.0",
+  "nomosBaseCommit": "fa515359005f3d7cf202b18e58d9ebf1834befc992d0abf04dd972f6472c6341",
+  "engineSourceSha256": "7e6f73f1e5d7c220975c100d0bc1db8c9307e56eec583cff1718e01623652163",
+  "protocolSha256": "32fa0f86ad5f19a16d3d7f1b03d5dfc51d5022ce8e1409edf2675034d7c34c80",
+  "evidenceSha256": "3155e5b02ca724033acbdc0535ba59e1042f9a00771b0fc60f81ec4bc49aa0e0",
+  "candidates": [
+    {
+      "id": "diffusion-002",
+      "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60"
+    },
+    {
+      "id": "diffusion-004",
+      "profileSha256": "fa5818b1ed73878db932b920991d57f88c212467c4ef901634258a4e7ab40d6e"
+    },
+    {
+      "id": "null-transport",
+      "profileSha256": "25bb87502259943dfcfda8b281dd01486d036b082711dc7ced7e967a0ab0b874"
+    }
+  ]
+}

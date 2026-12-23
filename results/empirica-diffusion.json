@@ -1,0 +1,682 @@
+{
+  "api": 1,
+  "engine": "0.5.0",
+  "study": "two-compartment-discrimination",
+  "question": "Which pinned closure predicts the manufactured reference decay at t=0.5 s and 1 s within the fixed numerical allowance?",
+  "lock": {
+    "api": 1,
+    "engine": "0.5.0",
+    "nomosEngine": "0.4.0",
+    "nomosBaseCommit": "fa515359005f3d7cf202b18e58d9ebf1834befc992d0abf04dd972f6472c6341",
+    "engineSourceSha256": "7e6f73f1e5d7c220975c100d0bc1db8c9307e56eec583cff1718e01623652163",
+    "protocolSha256": "32fa0f86ad5f19a16d3d7f1b03d5dfc51d5022ce8e1409edf2675034d7c34c80",
+    "evidenceSha256": "3155e5b02ca724033acbdc0535ba59e1042f9a00771b0fc60f81ec4bc49aa0e0",
+    "candidates": [
+      {
+        "id": "diffusion-002",
+        "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60"
+      },
+      {
+        "id": "diffusion-004",
+        "profileSha256": "fa5818b1ed73878db932b920991d57f88c212467c4ef901634258a4e7ab40d6e"
+      },
+      {
+        "id": "null-transport",
+        "profileSha256": "25bb87502259943dfcfda8b281dd01486d036b082711dc7ced7e967a0ab0b874"
+      }
+    ]
+  },
+  "lockSha256": "1278c4f7cd6c7aea857db741ced92772bf6f7a8d75c2c3211c6a324907e017fd",
+  "sources": [
+    {
+      "id": "analytic-decay",
+      "kind": "analytic",
+      "citation": "studies/diffusion/generate-reference.mjs; closed-form derivation embedded in artifact",
+      "authors": [
+        "Marsh³ research candidate"
+      ],
+      "license": "See repository LICENSE",
+      "method": "Closed-form solution of the specified two-compartment ODE. Math.exp evaluation in IEEE-754 binary64. No simulated outputs used.",
+      "independence": "Algorithmically independent from the candidate solver; authored in the same research milestone, not an independent laboratory or reviewer.",
+      "limitations": "Synthetic fixed-topology reference with declared D=0.02; decimal input and floating-point rounding; no empirical physical measurements.",
+      "artifactSha256": "09a76db426b07963c8988c5f03b85e9766dbc3281f7a60b9a37b02cc62f78ebb",
+      "artifactIntegrity": "supplied text digest, record values and condition digests matched; authenticity not established"
+    }
+  ],
+  "referenceObservations": [
+    {
+      "id": "half-hot",
+      "sourceId": "analytic-decay",
+      "record": "half-hot",
+      "value": 49.75248341633444,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "half-balance",
+      "sourceId": "analytic-decay",
+      "record": "half-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-coarse-hot",
+      "sourceId": "analytic-decay",
+      "record": "one-coarse-hot",
+      "value": 49.50986798940404,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-coarse-balance",
+      "sourceId": "analytic-decay",
+      "record": "one-coarse-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-fine-hot",
+      "sourceId": "analytic-decay",
+      "record": "one-fine-hot",
+      "value": 49.50986798940404,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    },
+    {
+      "id": "one-fine-balance",
+      "sourceId": "analytic-decay",
+      "record": "one-fine-balance",
+      "value": 0,
+      "uncertainty": 0,
+      "uncertaintyBasis": "Exact mathematical reference within binary64 rounding; numerical allowance is separately fixed by protocol.",
+      "unit": "J"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "diffusion-002",
+      "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60",
+      "hypothesis": "Energy follows the manufactured gradient transport with D = 0.02 m²/s.",
+      "status": "compatible_with_study",
+      "observations": [
+        {
+          "id": "half-hot",
+          "case": "half",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.75223804189938,
+          "observed": 49.75248341633444,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.0002453744350603415,
+          "status": "within_interval"
+        },
+        {
+          "id": "half-balance",
+          "case": "half",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-coarse-hot",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.509386962829296,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.00048102657474657917,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-coarse-balance",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": -5.684341886080802e-14,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": -5.684341886080802e-14,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-fine-hot",
+          "case": "one-fine",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.50962763419766,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.000240355206379661,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-fine-balance",
+          "case": "one-fine",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        }
+      ],
+      "cases": [
+        {
+          "id": "half",
+          "status": "executed",
+          "fixtureSha256": "d8a879b12d001553fa1609b5d9fbba4f23fa103c295d7ad96829aaf9ad53ac3b",
+          "stateSha256": "f7a007ee3124e5bf37c5a9208583da2d853062df1e0702db6f2423268378d20e",
+          "replaySha256": "d2d944b4f21ca05513eb5c9a076bd33fe398116369cdc238643117d87841f634",
+          "cells": 8,
+          "steps": 10,
+          "elapsed": 0.49999999999999994,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "one-coarse",
+          "status": "executed",
+          "fixtureSha256": "b7debfff1ac5d9e51824ed5d81cd50d1b5657c66e6775900568dfc96c9c52b6b",
+          "stateSha256": "be797a5fc98453019b4755015c0b53092a6fd2a1a65922297627ca661404e55c",
+          "replaySha256": "8099340dab32292091f9c8c134d6baaf7d00ded0f77362b54890ca76a7032219",
+          "cells": 8,
+          "steps": 20,
+          "elapsed": 1.0000000000000002,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            -5.684341886080802e-14
+          ]
+        },
+        {
+          "id": "one-fine",
+          "status": "executed",
+          "fixtureSha256": "c56c6dff01a8e8fca19eb54b071a55391da6f737839790cbc6e4e4204b8fb6c7",
+          "stateSha256": "c773126e0b87ee12c1e1960e540b3df5fd04158e3adab91182ae9da510ff8644",
+          "replaySha256": "28f010bb9cd008d108ddc73b5dfda5b88fe624f56a400668c5753195d02e4430",
+          "cells": 8,
+          "steps": 40,
+          "elapsed": 1.0000000000000004,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "timestepChecks": [
+        {
+          "id": "one-second-halving",
+          "coarse": "one-coarse-hot",
+          "fine": "one-fine-hot",
+          "maxAbsDifference": 0.002,
+          "status": "within_limit",
+          "difference": 0.00024067136836691816
+        }
+      ],
+      "primaryCounts": {
+        "within": 2,
+        "outside": 0,
+        "inconclusive": 0,
+        "missing": 0
+      }
+    },
+    {
+      "id": "diffusion-004",
+      "profileSha256": "fa5818b1ed73878db932b920991d57f88c212467c4ef901634258a4e7ab40d6e",
+      "hypothesis": "Energy follows the same closure but with twice the diffusivity, D = 0.04 m²/s.",
+      "status": "rejected_by_study",
+      "observations": [
+        {
+          "id": "half-hot",
+          "case": "half",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.508904668785156,
+          "observed": 49.75248341633444,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.24357874754928588,
+          "status": "outside_interval"
+        },
+        {
+          "id": "half-balance",
+          "case": "half",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 5.684341886080802e-14,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 5.684341886080802e-14,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-coarse-hot",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.037103307517555,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.47276468188648835,
+          "status": "outside_interval"
+        },
+        {
+          "id": "one-coarse-balance",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-fine-hot",
+          "case": "one-fine",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 49.038030017837926,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": -0.4718379715661172,
+          "status": "outside_interval"
+        },
+        {
+          "id": "one-fine-balance",
+          "case": "one-fine",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": -5.684341886080802e-14,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": -5.684341886080802e-14,
+          "status": "within_interval"
+        }
+      ],
+      "cases": [
+        {
+          "id": "half",
+          "status": "executed",
+          "fixtureSha256": "a04d007c2b1ff2a96251e05901b333336c8cdad7946bc05a2ef4b9f89de92261",
+          "stateSha256": "8b09e06b01582afa80e9a5635c5df89f870bc113ecb9624a452124a747672b20",
+          "replaySha256": "e4eb34494f64cf4b32f496bc1ca34292d8173062cfb78c5a2a3004f4f98171c9",
+          "cells": 8,
+          "steps": 10,
+          "elapsed": 0.49999999999999994,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ]
+        },
+        {
+          "id": "one-coarse",
+          "status": "executed",
+          "fixtureSha256": "fa2e4af311a431b551c1eb9a55885655fa0c5d0b764a771787261a00b343349c",
+          "stateSha256": "5a6e50c017bbc6a7e318f465c723ed7bdaca8c97b1c6e5b754af00961cc56cb3",
+          "replaySha256": "ff6726ecb2bca46de0721664df9ce426461eb9aa416cf66c3382b248528be172",
+          "cells": 8,
+          "steps": 20,
+          "elapsed": 1.0000000000000002,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "one-fine",
+          "status": "executed",
+          "fixtureSha256": "55326d779e65f73ad3bb87414e78ba5809cd12f18759e702793ef1c4d4905ba1",
+          "stateSha256": "a35db8cc35429c441ee25c5419816912633c98eab27ffa3783c0d44dd32873ad",
+          "replaySha256": "0cd90fbe9efdef6b644cddae352582d91f9bf8452733092f01d7ecc408469666",
+          "cells": 8,
+          "steps": 40,
+          "elapsed": 1.0000000000000004,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            5.684341886080802e-14
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            -5.684341886080802e-14
+          ]
+        }
+      ],
+      "timestepChecks": [
+        {
+          "id": "one-second-halving",
+          "coarse": "one-coarse-hot",
+          "fine": "one-fine-hot",
+          "maxAbsDifference": 0.002,
+          "status": "within_limit",
+          "difference": 0.0009267103203711713
+        }
+      ],
+      "primaryCounts": {
+        "within": 0,
+        "outside": 2,
+        "inconclusive": 0,
+        "missing": 0
+      }
+    },
+    {
+      "id": "null-transport",
+      "profileSha256": "25bb87502259943dfcfda8b281dd01486d036b082711dc7ced7e967a0ab0b874",
+      "hypothesis": "No additional transport occurs in the isolated law stage.",
+      "status": "rejected_by_study",
+      "observations": [
+        {
+          "id": "half-hot",
+          "case": "half",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 50.000000000000014,
+          "observed": 49.75248341633444,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": 0.24751658366557194,
+          "status": "outside_interval"
+        },
+        {
+          "id": "half-balance",
+          "case": "half",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-coarse-hot",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 50.000000000000014,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": 0.4901320105959712,
+          "status": "outside_interval"
+        },
+        {
+          "id": "one-coarse-balance",
+          "case": "one-coarse",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        },
+        {
+          "id": "one-fine-hot",
+          "case": "one-fine",
+          "role": "primary",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 50.000000000000014,
+          "observed": 49.50986798940404,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 0.002,
+          "maxUncertainty": 0.001,
+          "comparisonLimit": 0.002,
+          "residual": 0.4901320105959712,
+          "status": "outside_interval"
+        },
+        {
+          "id": "one-fine-balance",
+          "case": "one-fine",
+          "role": "diagnostic",
+          "unit": "J",
+          "sourceId": "analytic-decay",
+          "predicted": 0,
+          "observed": 0,
+          "referenceUncertainty": 0,
+          "absoluteTolerance": 1e-10,
+          "maxUncertainty": 1e-10,
+          "comparisonLimit": 1e-10,
+          "residual": 0,
+          "status": "within_interval"
+        }
+      ],
+      "cases": [
+        {
+          "id": "half",
+          "status": "executed",
+          "fixtureSha256": "4266c84ecf7ee75ace9d336fd337974138d0a08ce4c15d423adeb36e71e5e02b",
+          "stateSha256": "99bcd1c26ddf7ee8265eae2d453464f04b0b61a49d9a0c1b5cc2cc5978381177",
+          "replaySha256": "3d6f29a7538f5025ae4c6245d1efe41d9909af2879aa60e59d1e5b2d62740dea",
+          "cells": 8,
+          "steps": 10,
+          "elapsed": 0.49999999999999994,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "one-coarse",
+          "status": "executed",
+          "fixtureSha256": "e3bed920cf8665d5a4df5955695a5d79aaf956130c5a358d691a57ce1edc7733",
+          "stateSha256": "36ed8fe18883023f7634b95fc591cc8eb961ca46df017268301bd574ad37687b",
+          "replaySha256": "42b3a834822d9c53ea09cd59ee0fceeaaca732fc3f1f194d055536ea06d06ea9",
+          "cells": 8,
+          "steps": 20,
+          "elapsed": 1.0000000000000002,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "one-fine",
+          "status": "executed",
+          "fixtureSha256": "681e8362d9e9c3a806a50480ef4c0270f9d9a49440bf869cbc1a199de9e3d977",
+          "stateSha256": "56aa03b4ca9f8ecd6dec46bb163c4c41b13c00bc79f50bb50acb78648b45eed6",
+          "replaySha256": "4cf3c47424b609132183ce9b24de73062567059addba502f9ae05164560cc35a",
+          "cells": 8,
+          "steps": 40,
+          "elapsed": 1.0000000000000004,
+          "transportResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ledgerResidual": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "timestepChecks": [
+        {
+          "id": "one-second-halving",
+          "coarse": "one-coarse-hot",
+          "fine": "one-fine-hot",
+          "maxAbsDifference": 0.002,
+          "status": "within_limit",
+          "difference": 0
+        }
+      ],
+      "primaryCounts": {
+        "within": 0,
+        "outside": 2,
+        "inconclusive": 0,
+        "missing": 0
+      }
+    }
+  ],
+  "comparison": {
+    "compatible": [
+      "diffusion-002"
+    ],
+    "rejected": [
+      "diffusion-004",
+      "null-transport"
+    ],
+    "discriminates": true
+  },
+  "assurance": "Bounded deterministic comparison against supplied references; not authentication, statistical significance, empirical certification or universal proof.",
+  "resultSha256": "1dadae3f7983a88fd89908fb0a96b8fcb0b37f53bf6a651bf4d46fef50ae6efa",
+  "runtime": "Node v24.24.0 / V8 13.6.233.17-node.66 / linux x64",
+  "reportSha256": "e303a74fce7f3b2beb7135d8762f5d39b84d0922c9b61eab4ffa21e48df068c0"
+}

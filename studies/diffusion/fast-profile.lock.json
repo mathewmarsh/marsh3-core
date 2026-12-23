@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "engine": "0.4.0",
+  "laws": [
+    {
+      "id": "energy-diffusion-fast",
+      "version": "1.0.0",
+      "sha256": "df4264d4c896d1ac7a217f53a6f83d3ba6359246080e1056ec33ba4014a67169"
+    }
+  ]
+}

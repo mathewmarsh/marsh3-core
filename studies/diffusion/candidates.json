@@ -1,0 +1,21 @@
+[
+  {
+    "id": "diffusion-002",
+    "laws": [
+      "models/energy-diffusion.json"
+    ],
+    "lock": "models/energy-profile.lock.json"
+  },
+  {
+    "id": "diffusion-004",
+    "laws": [
+      "studies/diffusion/fast-model.json"
+    ],
+    "lock": "studies/diffusion/fast-profile.lock.json"
+  },
+  {
+    "id": "null-transport",
+    "laws": [],
+    "lock": "studies/diffusion/null-profile.lock.json"
+  }
+]

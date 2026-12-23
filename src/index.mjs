@@ -12,3 +12,4 @@ export * from './block-mesh.mjs';
 
 export {NOMOS_API,NOMOS_ENGINE,canonicalJSON,sha256JSON,loadNomosProfile,applyNomosTransport} from './nomos.mjs';
 export {runNomosExperiment} from './nomos-experiment.mjs';
+export {EMPIRICA_API,EMPIRICA_ENGINE,createEmpiricaLock,runEmpiricaStudy,verifyEmpiricaReplay,sha256Text} from './empirica.mjs';

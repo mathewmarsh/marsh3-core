@@ -1,0 +1,9 @@
+{
+  "matched": true,
+  "scientificResultMatched": true,
+  "expectedRuntime": "Node v24.24.0 / V8 13.6.233.17-node.66 / linux x64",
+  "actualRuntime": "Node v24.24.0 / V8 13.6.233.17-node.66 / linux x64",
+  "expectedReportSha256": "e303a74fce7f3b2beb7135d8762f5d39b84d0922c9b61eab4ffa21e48df068c0",
+  "actualReportSha256": "e303a74fce7f3b2beb7135d8762f5d39b84d0922c9b61eab4ffa21e48df068c0",
+  "assurance": "Exact canonical replay under the supplied implementation/runtime; not independent authorship or physical validation."
+}

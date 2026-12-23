@@ -1,4 +1,4 @@
-# Marsh³ Conservation Core — research milestone C0.4
+# Marsh³ Conservation Core — research milestone C0.5
 
 **Development freeze, effective 2026-12-21:** Halt new gameplay features, worlds, material breadth, creature agents, mechanics, cosmetic work and public releases. Only work needed to establish a unified, multiscale, physically auditable engine framework is authorized by this directive. Keep playable MASH v0.5 Machina unchanged until the replacement is validated. Resume feature development only by explicit decision.
 
@@ -50,3 +50,7 @@ See [CHRONOS-PERFORMANCE.md](CHRONOS-PERFORMANCE.md) for CPU profile evidence, p
 ## C0.4 — Nomos (research candidate)
 
 See [NOMOS.md](NOMOS.md) for the dimension-checked JSON law API, immutable profile locks, conservative mixed-resolution face packets, atomic Chronos + Nomos macro boundary, reproducible fixture runner and community review protocol. Sample models and pinned experiments are included under `models/` and `experiments/`. Run `npm run test:nomos` and the replay commands in NOMOS.md. The law-only transport operator is an isolated experiment helper; use `world.stepNomos(dt, profile)` for a full Chronos macro. P1 optimization is included as a precursor candidate without altering the published C0.3 branch. No gameplay change or production integrator switch.
+
+## C0.5 — Empirica (research candidate)
+
+See [EMPIRICA.md](EMPIRICA.md) for shared comparison protocols, source-record and apparatus identity, model/evidence/build locks, primary falsification criteria, timestep checks and reproducible scientific receipts. Run `npm run test:empirica` or `node tools/empirica.mjs run studies/diffusion`. The included three-model benchmark uses a separate analytic ODE reference, not empirical data. All Nomos law API/profile versions and prior solver paths remain unchanged; the gameplay freeze is retained.

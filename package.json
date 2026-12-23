@@ -1,10 +1,10 @@
 {
   "name": "marsh3-conservation-core",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs && node tests/nomos.mjs",
+    "test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs && node tests/nomos.mjs && node tests/empirica.mjs",
     "bench": "node tests/bench.mjs",
     "bench:topology": "node tests/bench-topology.mjs",
     "test:chronos": "node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs",
@@ -14,7 +14,9 @@
     "profile:chronos": "node tests/profile-chronos.mjs",
     "test:nomos": "node tests/nomos.mjs",
     "replay:nomos": "node tools/replay-nomos.mjs",
-    "lock:nomos": "node tools/lock-nomos.mjs"
+    "lock:nomos": "node tools/lock-nomos.mjs",
+    "test:empirica": "node tests/empirica.mjs",
+    "empirica": "node tools/empirica.mjs"
   },
   "engines": {
     "node": ">=20"

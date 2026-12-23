@@ -1,0 +1,113 @@
+{
+  "api": 1,
+  "id": "energy-diffusion-fast",
+  "version": "1.0.0",
+  "title": "Alternative double-diffusivity closure",
+  "scope": "internal-mesh-face",
+  "provenance": {
+    "authors": [
+      "Marsh³ research candidate"
+    ],
+    "license": "See repository LICENSE",
+    "modelStatus": "illustrative",
+    "assumptions": [
+      "Same manufactured transport law, competing hypothesis D = 0.04 m²/s. Not calibrated to measured data."
+    ],
+    "references": [
+      "NOMOS.md: manufactured gradient and conservation experiments; no empirical validation claimed"
+    ]
+  },
+  "parameters": {
+    "diffusivity": {
+      "value": 0.04,
+      "unit": "m^2/s"
+    }
+  },
+  "flux": {
+    "mass": [
+      "const",
+      0,
+      "kg/(m^2*s)"
+    ],
+    "px": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "py": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "pz": [
+      "const",
+      0,
+      "kg/(m*s^2)"
+    ],
+    "energy": [
+      "mul",
+      [
+        "param",
+        "diffusivity"
+      ],
+      [
+        "div",
+        [
+          "sub",
+          [
+            "var",
+            "left.internalEnergyDensity"
+          ],
+          [
+            "var",
+            "right.internalEnergyDensity"
+          ]
+        ],
+        [
+          "var",
+          "distance"
+        ]
+      ]
+    ]
+  },
+  "maxDt": [
+    "mul",
+    [
+      "const",
+      0.1,
+      "1"
+    ],
+    [
+      "div",
+      [
+        "mul",
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ],
+        [
+          "min",
+          [
+            "var",
+            "left.width"
+          ],
+          [
+            "var",
+            "right.width"
+          ]
+        ]
+      ],
+      [
+        "param",
+        "diffusivity"
+      ]
+    ]
+  ]
+}

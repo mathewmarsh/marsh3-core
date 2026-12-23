@@ -24,7 +24,7 @@ function primitive(p){
  return p;
 }
 function primitiveState(mesh,p,c){return gasState(mesh.volume(c),p.density,p.velocity,p.pressure,mesh.gamma);}
-function readFixture(text){
+export function validateNomosFixture(text){
  if(typeof text!=='string'||text.length>128*1024)throw Error('Expected bounded experiment JSON');
  let f;try{f=JSON.parse(text);}catch{throw Error('Invalid experiment JSON');}
  fields(f,['api','id','title','profileSha256','mode','mesh','dt','steps','assertions']);
@@ -47,7 +47,7 @@ function readFixture(text){
  return f;
 }
 export async function runNomosExperiment(text,profile){
- const f=readFixture(text);
+ const f=validateNomosFixture(text);
  if(!profile||profile.sha256!==f.profileSha256)throw Error('Experiment profile digest mismatch');
  const m=f.mesh,mesh=new BlockMesh({length:m.length,gamma:m.gamma,blockSize:m.blockSize,maxBlocks:128,maxCells:8192,maxLevel:8,
    initial:gasState(m.length**3,m.initial.density,m.initial.velocity,m.initial.pressure,m.gamma)});

@@ -1,0 +1,324 @@
+{
+  "api": 1,
+  "id": "two-compartment-discrimination",
+  "title": "Competing transport closures",
+  "question": "Which pinned closure predicts the manufactured reference decay at t=0.5 s and 1 s within the fixed numerical allowance?",
+  "referenceId": "two-compartment-reference",
+  "candidates": [
+    {
+      "id": "diffusion-002",
+      "profileSha256": "ea40be42af678b3695f534816f66cf245b21b1132c654211dde39653222cef60",
+      "hypothesis": "Energy follows the manufactured gradient transport with D = 0.02 m²/s."
+    },
+    {
+      "id": "diffusion-004",
+      "profileSha256": "fa5818b1ed73878db932b920991d57f88c212467c4ef901634258a4e7ab40d6e",
+      "hypothesis": "Energy follows the same closure but with twice the diffusivity, D = 0.04 m²/s."
+    },
+    {
+      "id": "null-transport",
+      "profileSha256": "25bb87502259943dfcfda8b281dd01486d036b082711dc7ced7e967a0ab0b874",
+      "hypothesis": "No additional transport occurs in the isolated law stage."
+    }
+  ],
+  "cases": [
+    {
+      "id": "half",
+      "title": "Two compartments · half",
+      "mode": "transport-only",
+      "mesh": {
+        "length": 2,
+        "blockSize": 1,
+        "gamma": 1.4,
+        "refine": [
+          "r"
+        ],
+        "initial": {
+          "density": 1,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "pressure": 10
+        },
+        "overrides": [
+          {
+            "prefix": "r0",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r2",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r4",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r6",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          }
+        ]
+      },
+      "dt": 0.05,
+      "steps": 10
+    },
+    {
+      "id": "one-coarse",
+      "title": "Two compartments · one-coarse",
+      "mode": "transport-only",
+      "mesh": {
+        "length": 2,
+        "blockSize": 1,
+        "gamma": 1.4,
+        "refine": [
+          "r"
+        ],
+        "initial": {
+          "density": 1,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "pressure": 10
+        },
+        "overrides": [
+          {
+            "prefix": "r0",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r2",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r4",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r6",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          }
+        ]
+      },
+      "dt": 0.05,
+      "steps": 20
+    },
+    {
+      "id": "one-fine",
+      "title": "Two compartments · one-fine",
+      "mode": "transport-only",
+      "mesh": {
+        "length": 2,
+        "blockSize": 1,
+        "gamma": 1.4,
+        "refine": [
+          "r"
+        ],
+        "initial": {
+          "density": 1,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "pressure": 10
+        },
+        "overrides": [
+          {
+            "prefix": "r0",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r2",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r4",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          },
+          {
+            "prefix": "r6",
+            "state": {
+              "density": 1,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "pressure": 20
+            }
+          }
+        ]
+      },
+      "dt": 0.025,
+      "steps": 40
+    }
+  ],
+  "probes": [
+    {
+      "id": "half-hot",
+      "case": "half",
+      "metric": "cell",
+      "key": "r0",
+      "component": 4,
+      "unit": "J",
+      "role": "primary",
+      "absoluteTolerance": 0.002,
+      "maxUncertainty": 0.001
+    },
+    {
+      "id": "half-balance",
+      "case": "half",
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "unit": "J",
+      "role": "diagnostic",
+      "absoluteTolerance": 1e-10,
+      "maxUncertainty": 1e-10
+    },
+    {
+      "id": "one-coarse-hot",
+      "case": "one-coarse",
+      "metric": "cell",
+      "key": "r0",
+      "component": 4,
+      "unit": "J",
+      "role": "diagnostic",
+      "absoluteTolerance": 0.002,
+      "maxUncertainty": 0.001
+    },
+    {
+      "id": "one-coarse-balance",
+      "case": "one-coarse",
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "unit": "J",
+      "role": "diagnostic",
+      "absoluteTolerance": 1e-10,
+      "maxUncertainty": 1e-10
+    },
+    {
+      "id": "one-fine-hot",
+      "case": "one-fine",
+      "metric": "cell",
+      "key": "r0",
+      "component": 4,
+      "unit": "J",
+      "role": "primary",
+      "absoluteTolerance": 0.002,
+      "maxUncertainty": 0.001
+    },
+    {
+      "id": "one-fine-balance",
+      "case": "one-fine",
+      "metric": "inventoryChange",
+      "key": null,
+      "component": 4,
+      "unit": "J",
+      "role": "diagnostic",
+      "absoluteTolerance": 1e-10,
+      "maxUncertainty": 1e-10
+    }
+  ],
+  "timestepChecks": [
+    {
+      "id": "one-second-halving",
+      "coarse": "one-coarse-hot",
+      "fine": "one-fine-hot",
+      "maxAbsDifference": 0.002
+    }
+  ]
+}
