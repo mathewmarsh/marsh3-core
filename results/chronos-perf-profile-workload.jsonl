@@ -1,0 +1,2 @@
+{"label": "published", "count": 400, "windows": 80, "msPerWindow": 38.2592772375, "cellUpdates": 7624, "faceEvaluations": 31236, "residual": 1.547373340571312e-18}
+{"label": "optimized", "count": 400, "windows": 80, "msPerWindow": 4.393100725000001, "cellUpdates": 7624, "faceEvaluations": 31236, "residual": 1.547373340571312e-18}

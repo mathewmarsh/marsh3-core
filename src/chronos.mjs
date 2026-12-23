@@ -2,7 +2,7 @@
 // A coarse state remains frozen while its two child-level intervals execute.
 // Its provisional outward flux is replaced by actual fine integrated flux.
 import {BlockMesh} from './block-mesh.mjs';
-import {FluxRegister} from './flux-register.mjs';
+import {PackedFluxRegisters} from './flux-register.mjs';
 import {Ledger,zero,finiteVector,add,kinetic} from './accounting.mjs';
 
 const plans=new WeakMap();
@@ -28,7 +28,7 @@ function plan(mesh){
     const key=[coarse.key,a,sign].join(':'),row=levels[coarse.l-min];
     let g=groups.get(key);
     if(!g){
-      g={key,coarse,area:(mesh.length*2**(-coarse.l))**2,mask:0};
+      g={key,coarse,area:(mesh.length*2**(-coarse.l))**2,mask:0,index:row.groups.length};
       groups.set(key,g);row.groups.push(g);
     }
     const tangents=[0,1,2].filter(x=>x!==a),coords=['ix','iy','iz'];
@@ -42,7 +42,31 @@ function plan(mesh){
     levels[fine.l-min].faces.push({...item,kind:'fine'});
   }
   for(const g of groups.values())if(g.mask!==15)throw Error('Incomplete Chronos subfaces');
-  const result={levels,slots,total:2**(max-min)};
+  // Compile once per topology into structure-of-arrays dispatch tables.
+  // Preserve original face and group traversal order to preserve arithmetic.
+  for(const row of levels){
+    const n=row.faces.length,needed=new Set();
+    const f={left:new Int32Array(n),right:new Int32Array(n),axis:new Uint8Array(n),
+      area:new Float64Array(n),kind:new Uint8Array(n),group:new Int32Array(n),
+      quadrant:new Uint8Array(n),sign:new Int8Array(n),lSlot:new Int32Array(n),rSlot:new Int32Array(n)};
+    for(let j=0;j<n;j++){
+      const {f:face,kind,g,sign,u,v}=row.faces[j],l=face.left?.ordinal??-1,r=face.right?.ordinal??-1;
+      f.left[j]=l;f.right[j]=r;f.axis[j]=face.axis;f.area[j]=face.area;
+      f.kind[j]=kind==='same'?0:kind==='wall'?1:kind==='coarse'?2:3;
+      f.group[j]=g?.index??-1;f.quadrant[j]=g?u+2*v:0;f.sign[j]=sign??0;
+      f.lSlot[j]=l>=0?slots[l]:-1;f.rSlot[j]=r>=0?slots[r]:-1;
+      if(l>=0)needed.add(l);if(r>=0)needed.add(r);
+    }
+    row.faces=f;row.needed=Int32Array.from(needed);
+    row.cells=Int32Array.from(row.cells,c=>c.ordinal);
+    row.groupCells=Int32Array.from(row.groups,g=>g.coarse.ordinal);
+    row.registers=new PackedFluxRegisters(row.groups.map(g=>g.area));
+    delete row.groups;
+    const size=row.cells.length;
+    row.delta=new Float64Array(size*5);row.next=new Float64Array(size*5);row.cfl=new Float64Array(size);
+  }
+  const result={levels,slots,total:2**(max-min),iv:Float64Array.from(mesh.cells,c=>c.iv),
+    prim:new Float64Array(mesh.count*5),valid:new Uint8Array(mesh.count),busy:false};
   plans.set(faces,result);return result;
 }
 
@@ -55,113 +79,126 @@ const checkCfl=x=>{
   if(!Number.isFinite(x)||x>.5*(1+1e-12))throw Error('Local time step violates CFL bound');
 };
 function schedule(world,dt,ledger,p){
-  const {mesh,interfaces}=world,{levels,slots,total}=p;
-  const quantum=dt/total,wall=zero(),wallComp=zero(),flux=zero();
-  // Reuse compact per-level step storage through all recursive visits in
-  // this macro. Lazy primitive caches are stamped per local event.
-  const buffers=levels.map(r=>({delta:new Float64Array(r.cells.length*5),
-    next:new Float64Array(r.cells.length*5),cfl:new Float64Array(r.cells.length)}));
-  const stamp=new Uint32Array(mesh.count),prim=new Float64Array(mesh.count*5);
-  let event=0;
-  const metrics=c=>{
-    const i=c.ordinal,j=i*5;
-    if(stamp[i]===event)return j;
-    const q=c.q,m=q[0],rho=m*c.iv,p=(mesh.gamma-1)*(q[4]-kinetic(q))*c.iv,
-      sound=Math.sqrt(mesh.gamma*p/rho);
-    if(!(m>0&&rho>0&&Number.isFinite(rho)&&p>0&&Number.isFinite(p)&&Number.isFinite(sound)))
-      throw Error('Positive finite gas state required');
-    prim[j]=p;prim[j+1]=sound;
-    for(let a=0;a<3;a++){
-      const v=q[a+1]/m;if(!Number.isFinite(v))throw Error('Invalid gas velocity');
-      prim[j+2+a]=v;
-    }
-    stamp[i]=event;return j;
-  };
+  const {mesh,interfaces}=world,{levels,slots,total,iv,prim,valid}=p;
+  const quantum=dt/total,wall=zero(),wallComp=zero(),flux=zero(),gamma=mesh.gamma;
+  // Primitive values remain valid for frozen neighbors until their owners
+  // commit. Clear at macro entry because caller edits may occur at a barrier.
+  valid.fill(0);
+  const q=mesh.cells.map(c=>c.q);
   const rows=levels.map(()=>[]);
   for(const pair of interfaces._rows())rows[mesh.get(pair[1].cellKey).l-levels[0].l].push(pair);
   const stats=levels.map(r=>({level:r.l,cells:r.cells.length,clock:0,steps:0,cellUpdates:0,faceEvaluations:0,surfaceUpdates:0}));
   let refluxes=0,maxCfl=0;
   const maxAbsRefluxCorrection=[0,0,0,0,0];
-  const wallAdd=(packet,sign)=>{
-    for(let k=0;k<5;k++){
-      const y=sign*packet[k]-wallComp[k],t=wall[k]+y;
-      wallComp[k]=(t-wall[k])-y;wall[k]=t;
-    }
-  };
-  function advance(i,start,span,parent){
+  function advance(i,start,span,parentStart,parentSpan){
     const row=levels[i],s=stats[i],h=quantum*span;
     if(s.clock!==start||!Number.isInteger(start)||!Number.isInteger(span))throw Error('Chronos clock mismatch');
-    const {delta,next,cfl}=buffers[i];delta.fill(0);cfl.fill(0);event++;
-    const current=new Map(row.groups.map(g=>[g,{reg:new FluxRegister(g.area,h),predicted:0,actual:0}]));
-    const apply=(c,packet,sign)=>{
-      const j=slots[c.ordinal]*5;
-      for(let k=0;k<5;k++)delta[j+k]+=sign*packet[k];
-    };
-    const addRate=(c,rate)=>{cfl[slots[c.ordinal]]+=rate*c.iv;};
-    for(const item of row.faces){
-      const {f,kind,g,sign,u,v}=item,{left:l,right:r,area,axis:a}=f;
-      const L=l?metrics(l):-1,R=r?metrics(r):-1;
-      const vl=l?prim[L+2+a]:0,vr=r?prim[R+2+a]:0;
-      const wave=Math.max(l?Math.abs(vl)+prim[L+1]:0,r?Math.abs(vr)+prim[R+1]:0);
-      if(l&&r){
+    const half=i?(start-parentStart)/span:0;
+    if(i&&(parentSpan!==2*span||!(half===0||half===1)))throw Error('Incorrect parent interval');
+    const {delta,next,cfl,faces:f,cells,registers,groupCells,needed}=row;
+    delta.fill(0);cfl.fill(0);registers.begin(h);
+    const parent=i?levels[i-1].registers:null;
+    // One precomputed dependency list per level replaces per-face metric
+    // function calls and avoids reevaluating frozen coarse boundary data.
+    for(let j=0;j<needed.length;j++){
+      const n=needed[j];if(valid[n])continue;
+      const v=q[n],m=v[0],rho=m*iv[n],pressure=(gamma-1)*(v[4]-kinetic(v))*iv[n],
+        sound=Math.sqrt(gamma*pressure/rho),b=n*5;
+      if(!(m>0&&rho>0&&Number.isFinite(rho)&&pressure>0&&Number.isFinite(pressure)&&Number.isFinite(sound)))
+        throw Error('Positive finite gas state required');
+      prim[b]=pressure;prim[b+1]=sound;
+      for(let a=0;a<3;a++){
+        const speed=v[a+1]/m;if(!Number.isFinite(speed))throw Error('Invalid gas velocity');
+        prim[b+2+a]=speed;
+      }
+      valid[n]=1;
+    }
+    for(let j=0;j<f.axis.length;j++){
+      const l=f.left[j],r=f.right[j],a=f.axis[j],area=f.area[j],kind=f.kind[j],
+        L=l*5,R=r*5,ls=f.lSlot[j],rs=f.rSlot[j];
+      const vl=l>=0?prim[L+2+a]:0,vr=r>=0?prim[R+2+a]:0;
+      const wave=Math.max(l>=0?Math.abs(vl)+prim[L+1]:0,r>=0?Math.abs(vr)+prim[R+1]:0);
+      const rate=wave*area*h;
+      if(kind===0){
+        // Homogeneous faces dominate: fuse density, packet and paired
+        // accumulation without writing/reading a separate scratch vector.
+        const ql=q[l],qr=q[r],il=iv[l],ir=iv[r],pl=prim[L],pr=prim[R],weight=area*h,lb=ls*5,rb=rs*5;
         for(let k=0;k<5;k++){
-          const ql=l.q[k]*l.iv,qr=r.q[k]*r.iv;
-          let fl=ql*vl,fr=qr*vr;
-          if(k===a+1){fl+=prim[L];fr+=prim[R];}
-          if(k===4){fl+=prim[L]*vl;fr+=prim[R]*vr;}
-          flux[k]=.5*(fl+fr-wave*(qr-ql));
+          const dl=ql[k]*il,dr=qr[k]*ir;
+          let fl=dl*vl,fr=dr*vr;
+          if(k===a+1){fl+=pl;fr+=pr;}
+          if(k===4){fl+=pl*vl;fr+=pr*vr;}
+          const packet=.5*(fl+fr-wave*(dr-dl))*weight;
+          delta[lb+k]-=packet;delta[rb+k]+=packet;
+        }
+        cfl[ls]+=rate*il;cfl[rs]+=rate*ir;
+        continue;
+      }
+      if(kind>=2){
+        const ql=q[l],qr=q[r],il=iv[l],ir=iv[r],pl=prim[L],pr=prim[R];
+        for(let k=0;k<5;k++){
+          const dl=ql[k]*il,dr=qr[k]*ir;
+          let fl=dl*vl,fr=dr*vr;
+          if(k===a+1){fl+=pl;fr+=pr;}
+          if(k===4){fl+=pl*vl;fr+=pr*vr;}
+          flux[k]=.5*(fl+fr-wave*(dr-dl));
         }
       }else{
-        const c=l||r,j=l?L:R,sgn=l?1:-1,v=l?vl:vr;
-        flux.fill(0);flux[a+1]=c.q[0]*c.iv*v*v+prim[j]+sgn*wave*c.q[a+1]*c.iv;
+        const c=l>=0?l:r,b=c*5,sgn=l>=0?1:-1,v=l>=0?vl:vr;
+        flux.fill(0);flux[a+1]=q[c][0]*iv[c]*v*v+prim[b]+sgn*wave*q[c][a+1]*iv[c];
       }
-      const rate=wave*area*h;
-      s.faceEvaluations++;
-      if(kind==='coarse'||kind==='fine'){
-        const entry=(kind==='coarse'?current:parent?.registers)?.get(g);
-        if(!entry)throw Error('Missing parent flux register');
-        const t=kind==='coarse'?0:(start-parent.start)/span;
-        if(kind==='fine'&&(parent.span!==2*span||!(t===0||t===1)))throw Error('Incorrect parent interval');
-        const oriented=sign===1?flux:flux.map(x=>-x);
-        const packet=entry.reg.add(kind,oriented,{u0:u,u1:u+1,v0:v,v1:v+1,t0:t,t1:kind==='coarse'?2:t+1});
-        if(kind==='coarse'){apply(g.coarse,packet,-1);addRate(g.coarse,rate);entry.predicted+=rate;}
-        else{
-          const fine=l===g.coarse?r:l;
-          apply(fine,packet,1);addRate(fine,rate);entry.actual+=rate;
-        }
+      if(kind>=2){
+        const group=f.group[j],sign=f.sign[j],coarse=kind===2,
+          reg=coarse?registers:parent;
+        if(!reg)throw Error('Missing parent flux register');
+        const packet=reg.addQuadrant(group,coarse?0:1,f.quadrant[j],coarse?0:half,sign,flux,rate);
+        const leftActive=coarse?sign===1:sign===-1;
+        const c=leftActive?l:r,slot=leftActive?ls:rs,b=slot*5;
+        const direction=coarse?-1:1;
+        for(let k=0;k<5;k++)delta[b+k]+=direction*packet[k];
+        cfl[slot]+=rate*iv[c];
       }else{
         const weight=area*h;for(let k=0;k<5;k++)flux[k]*=weight;
-        const packet=flux;
-        if(l){apply(l,packet,-1);addRate(l,rate);}
-        if(r){apply(r,packet,1);addRate(r,rate);}
-        if(kind==='wall')wallAdd(packet,l?-1:1);
+        if(l>=0){for(let k=0;k<5;k++)delta[ls*5+k]-=flux[k];cfl[ls]+=rate*iv[l];}
+        if(r>=0){for(let k=0;k<5;k++)delta[rs*5+k]+=flux[k];cfl[rs]+=rate*iv[r];}
+        if(kind===1){
+          const sign=l>=0?-1:1;
+          for(let k=0;k<5;k++){
+            const y=sign*flux[k]-wallComp[k],t=wall[k]+y;
+            wallComp[k]=(t-wall[k])-y;wall[k]=t;
+          }
+        }
       }
     }
-    for(const v of cfl){checkCfl(v);maxCfl=Math.max(maxCfl,v);}
-    for(let j=0;j<row.cells.length;j++){
-      for(let k=0;k<5;k++)next[5*j+k]=row.cells[j].q[k]+delta[5*j+k];
-      positive(next,5*j);
+    s.faceEvaluations+=f.axis.length;
+    for(let j=0;j<cells.length;j++){
+      checkCfl(cfl[j]);maxCfl=Math.max(maxCfl,cfl[j]);
+      const v=q[cells[j]],b=j*5;
+      for(let k=0;k<5;k++)next[b+k]=v[k]+delta[b+k];
+      positive(next,b);
     }
-    // Do not expose provisional parent states to the fine solver. They are
-    // frozen start-of-step boundary data (first-order temporal interpolation).
+    // Parent provisional states stay hidden until both fine intervals finish.
     if(i+1<levels.length){
-      advance(i+1,start,span/2,{registers:current,start,span});
-      advance(i+1,start+span/2,span/2,{registers:current,start,span});
+      advance(i+1,start,span/2,start,span);
+      advance(i+1,start+span/2,span/2,start,span);
     }
-    for(const [g,entry] of current){
-      const correction=entry.reg.consume(),j=slots[g.coarse.ordinal];
-      for(let k=0;k<5;k++){next[5*j+k]+=correction[k];maxAbsRefluxCorrection[k]=Math.max(maxAbsRefluxCorrection[k],Math.abs(correction[k]));}
-      cfl[j]+=(entry.actual-entry.predicted)*g.coarse.iv;refluxes++;
+    for(let g=0;g<groupCells.length;g++){
+      const correction=registers.consume(g),c=groupCells[g],j=slots[c],b=5*j;
+      for(let k=0;k<5;k++){next[b+k]+=correction[k];maxAbsRefluxCorrection[k]=Math.max(maxAbsRefluxCorrection[k],Math.abs(correction[k]));}
+      cfl[j]+=(registers.actual[g]-registers.predicted[g])*iv[c];refluxes++;
     }
     // Sum all corrections for each coarse cell before checking admissibility.
-    for(let j=0;j<row.cells.length;j++){
+    for(let j=0;j<cells.length;j++){
       checkCfl(cfl[j]);maxCfl=Math.max(maxCfl,cfl[j]);positive(next,5*j);
     }
-    for(let j=0;j<row.cells.length;j++)for(let k=0;k<5;k++)row.cells[j].q[k]=next[5*j+k];
+    for(let j=0;j<cells.length;j++){
+      const c=cells[j],v=q[c];for(let k=0;k<5;k++)v[k]=next[5*j+k];
+      valid[c]=0;
+    }
     if(rows[i].length)interfaces._advancePatches(h,ledger,rows[i]);
-    s.surfaceUpdates+=rows[i].length;s.clock=start+span;s.steps++;s.cellUpdates+=row.cells.length;
+    s.surfaceUpdates+=rows[i].length;s.clock=start+span;s.steps++;s.cellUpdates+=cells.length;
   }
-  advance(0,0,total,null);
+  advance(0,0,total,0,0);
   for(const s of stats)if(s.clock!==total)throw Error('Incomplete Chronos synchronization');
   finiteVector(add(ledger.external.get('stationary wall reaction')||zero(),wall));
   ledger.recordExternal('stationary wall reaction',wall);
@@ -180,6 +217,7 @@ export function stepSubcycled(world,dt){
   if(start!==bodies.time||(interfaces.active&&start!==interfaces.time))throw Error('Unsynchronized Chronos owners');
   if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(end)||end<=start)throw Error('Invalid macro interval');
   const p=plan(mesh),quantum=dt/p.total;
+  if(p.busy)throw Error('Reentrant Chronos macro');
   if(!(quantum>0&&start+quantum>start&&end-quantum<end))throw Error('Unrepresentable local clock interval');
   if(interfaces.active&&interfaces._meshFaces!==mesh.faces())throw Error('Use controlled world adaptation before Chronos');
   // Fail cheaply on an initially invalid macro proposal; later CFL checks
@@ -191,6 +229,7 @@ export function stepSubcycled(world,dt){
   const staged=new Ledger(ledger.initial);
   staged.external=new Map([...ledger.external].map(([k,q])=>[k,q.slice()]));
   staged.entries=ledger.entries;
+  p.busy=true;
   try{
     // Gravity remains a distinct, globally stepped owner; no cross-domain
     // gravity or force/work subcycling is claimed by this research backend.
@@ -210,5 +249,5 @@ export function stepSubcycled(world,dt){
     bodies.time=start;
     if(surfaceBackup)interfaces.restore(surfaceBackup);
     throw e;
-  }
+  }finally{p.busy=false;}
 }

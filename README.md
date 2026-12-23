@@ -42,3 +42,7 @@ See [TOPOLOGY.md](TOPOLOGY.md). The new `BlockMesh` backend uses packed resident
 ## C0.3 — Chronos (proposed research patch)
 
 See [CHRONOS.md](CHRONOS.md) for the selectable dyadic local-step integrator, explicit space-time patch protocol, synchronization/rollback contracts, validation, measured performance and open gates. Use `world.stepSubcycled(mesh.stableMacroDt())` with `BlockMesh`; `world.step(dt)` remains unchanged as the synchronous comparator. No gameplay or deployment.
+
+### C0.3-P1 — packed scheduler optimization candidate
+
+See [CHRONOS-PERFORMANCE.md](CHRONOS-PERFORMANCE.md) for CPU profile evidence, packed register and dispatch design, differential testing against published C0.3 and matched physical-time benchmarks. The original C0.3 benchmark in CHRONOS.md is historical. This is an unpushed performance proposal and does not resume gameplay.

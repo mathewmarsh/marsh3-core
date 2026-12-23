@@ -4,11 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs",
+    "test": "node tests/verify.mjs && node tests/adsorption.mjs && node tests/interfaces.mjs && node tests/topology.mjs && node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs",
     "bench": "node tests/bench.mjs",
     "bench:topology": "node tests/bench-topology.mjs",
-    "test:chronos": "node tests/chronos.mjs && node tests/chronos-numerics.mjs",
-    "bench:chronos": "node tests/bench-chronos.mjs"
+    "test:chronos": "node tests/chronos.mjs && node tests/chronos-numerics.mjs && node tests/chronos-perf.mjs",
+    "bench:chronos": "node tests/bench-chronos.mjs",
+    "test:chronos:differential": "node tests/compare-chronos.mjs",
+    "bench:chronos:perf": "node tests/bench-chronos-perf.mjs",
+    "profile:chronos": "node tests/profile-chronos.mjs"
   },
   "engines": {
     "node": ">=20"
